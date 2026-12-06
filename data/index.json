@@ -1,0 +1,110 @@
+{
+ "generated": "2026-12-06T20:49:34+00:00",
+ "total": 2756,
+ "sources": [
+  {
+   "id": "bmmb",
+   "fetchedAt": "2026-12-06T20:49:25+00:00",
+   "count": 10,
+   "carried": false
+  },
+  {
+   "id": "canadabuys",
+   "fetchedAt": "2026-12-06T20:49:25+00:00",
+   "count": 919,
+   "carried": false
+  },
+  {
+   "id": "apc",
+   "fetchedAt": "2026-12-04T18:18:49+00:00",
+   "count": 315,
+   "carried": true
+  },
+  {
+   "id": "bcbid",
+   "fetchedAt": "2026-12-04T18:18:49+00:00",
+   "count": 115,
+   "carried": true
+  },
+  {
+   "id": "bidstenders",
+   "fetchedAt": "2026-12-04T18:18:49+00:00",
+   "count": 224,
+   "carried": true
+  },
+  {
+   "id": "bonfire",
+   "fetchedAt": "2026-12-04T18:18:49+00:00",
+   "count": 87,
+   "carried": true
+  },
+  {
+   "id": "coquitlam",
+   "fetchedAt": "2026-12-04T18:18:49+00:00",
+   "count": 1,
+   "carried": true
+  },
+  {
+   "id": "opengov",
+   "fetchedAt": "2026-12-04T18:18:49+00:00",
+   "count": 384,
+   "carried": true
+  },
+  {
+   "id": "otp",
+   "fetchedAt": "2026-12-04T18:18:49+00:00",
+   "count": 1,
+   "carried": true
+  },
+  {
+   "id": "sasktenders",
+   "fetchedAt": "2026-12-04T18:18:49+00:00",
+   "count": 44,
+   "carried": true
+  },
+  {
+   "id": "seao",
+   "fetchedAt": "2026-12-04T18:18:49+00:00",
+   "count": 638,
+   "carried": true
+  },
+  {
+   "id": "surrey",
+   "fetchedAt": "2026-12-04T18:18:49+00:00",
+   "count": 3,
+   "carried": true
+  },
+  {
+   "id": "toronto",
+   "fetchedAt": "2026-12-04T18:18:49+00:00",
+   "count": 15,
+   "carried": true
+  }
+ ],
+ "jobTypeCounts": {
+  "other": 1167,
+  "construction": 1016,
+  "consulting": 394,
+  "subcontractor-trades": 326,
+  "gis-data": 215,
+  "business-management": 184,
+  "web-development": 172,
+  "construction-management": 133,
+  "marketing": 58,
+  "forestry": 41
+ },
+ "parts": [
+  {
+   "path": "parts/part-001.json",
+   "bytes": 3401874,
+   "sha256": "9391392c07ed53de837380b13787b4e546706def68cc193365b52535ed011ea8",
+   "count": 1660
+  },
+  {
+   "path": "parts/part-002.json",
+   "bytes": 1261781,
+   "sha256": "e31246bf9eab73992f6269c4f3422cb4ce0af368e7fc3bc5324e53797e7792e1",
+   "count": 1096
+  }
+ ]
+}
