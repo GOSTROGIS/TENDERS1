@@ -83,7 +83,10 @@ def parse_scbo_category(text: str, category: str = "", edition_url: str = SCBO_I
     blocks = re.findall(r"<div class=\"adata\">.*?(?=<div class=\"adata\">|\Z)", text or "", re.S)
     chunks, current = [], None
     for block in blocks:
-        if "Project Name:" in block:
+        # Two ad formats ride the same pages: the classic format starts
+        # at "Project Name:", the newer one at "Ad Title:" (the whole
+        # Consultant/Professional edition, measured 2026-12-06).
+        if "Project Name:" in block or "Ad Title:" in block:
             if current:
                 chunks.append(current)
             current = block
@@ -93,6 +96,9 @@ def parse_scbo_category(text: str, category: str = "", edition_url: str = SCBO_I
         chunks.append(current)
     for chunk in chunks:
         f = _fields(chunk)
+        if "Ad Title" in f:
+            tenders.append(_scbo_row_b(f, chunk, category, edition_url))
+            continue
         title = f.get("Project Name", "")
         reference = f.get("Project Number", "")
         if not title:
@@ -117,12 +123,56 @@ def parse_scbo_category(text: str, category: str = "", edition_url: str = SCBO_I
 
 
 def scbo_ad_count(text: str) -> int:
-    """Ads in a category page (chunks carrying a Project Name) — the
-    number the index's per-category count reports. parse_scbo_category
-    may return fewer rows: re-publications of one solicitation collapse
-    to the newest version."""
+    """Ads in a category page (chunks carrying a Project Name or an
+    Ad Title) — the number the index's per-category count reports.
+    parse_scbo_category may return fewer rows in the classic format:
+    re-publications of one solicitation collapse to the newest version."""
     blocks = re.findall(r"<div class=\"adata\">.*?(?=<div class=\"adata\">|\Z)", text or "", re.S)
-    return sum(1 for b in blocks if "Project Name:" in b)
+    return sum(1 for b in blocks if "Project Name:" in b or "Ad Title:" in b)
+
+
+def _scbo_row_b(f: dict, chunk: str, category: str, edition_url: str) -> dict:
+    """The newer ad format: Ad Title / Purchasing Agent/Entity /
+    Solicitation # / Direct Inquiries To / Bid/Submittal Due Date /
+    Buyer Phone# / Buyer Email / Description / Full Details / Download."""
+    title = f.get("Ad Title", "")
+    reference = f.get("Solicitation #", "")
+    link = re.search(r"<b>Full Details / Download:</b>.*?<a href=\"([^\"]+)\"", chunk or "", re.S)
+    contact = {}
+    if f.get("Direct Inquiries To"):
+        contact["name"] = f["Direct Inquiries To"]
+    if f.get("Buyer Email"):
+        contact["email"] = f["Buyer Email"]
+    if f.get("Buyer Phone#"):
+        contact["phone"] = f["Buyer Phone#"]
+    slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:48]
+    usable_ref = reference if reference and reference.lower() != "n/a" else ""
+    return {
+        "id": "scbo:" + ((usable_ref + "-") if usable_ref else "") + slug,
+        "source": "scbo",
+        "country": "US",
+        "title": title,
+        "reference": reference,
+        "solicitation": reference,
+        "buyer": f.get("Purchasing Agent/Entity", ""),
+        "buyerRegion": "South Carolina",
+        "regions": ["South Carolina"],
+        "stateCode": "SC",
+        "noticeType": category,
+        "method": "",
+        "selection": "",
+        "tradeAgreements": [],
+        "opportunityRegions": ["South Carolina"],
+        "commodities": [category] if category else [],
+        "published": _date(f.get("Ad Publish Date", "")),
+        "closes": _closes(f.get("Bid/Submittal Due Date", "")),
+        "estimatedValue": "n/a",
+        "contact": contact,
+        "url": link.group(1) if link else edition_url,
+        "documents": [link.group(1)] if link else [],
+        "description": f.get("Description", "")[:2400],
+        "mentions": [],
+    }
 
 
 def _scbo_row(f: dict, title: str, reference: str, usable_ref: str, category: str, edition_url: str) -> dict:
