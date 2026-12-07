@@ -17428,10 +17428,10 @@
    "country": "CA",
    "provinceState": "PE",
    "region": "",
-   "url": "http://www.princeedwardisland.ca/tenders",
+   "url": "https://www.princeedwardisland.ca/en/feature/search-for-tenders-and-procurement-opportunities",
    "access": "public list; JS app + bot check on server fetch (verified 2026-12-06: Radware shell)",
-   "status": "browser-lane required — re-probed 2026-12-06: server fetch returns a Radware bot-check page (\"Verifying your browser before proceeding...\", Incident ID a505d36c-cbnf-4273-b908-2922c3bed32c). Province states provincial tenders also on CanadaBuys (already in the list), so the browser lane adds PEI-only/other-org rows + forest tenders.",
-   "ingest": "see status",
+   "status": "live via BROWSER EXTRACTION — Radware bot-check blocks server fetchers (measured 2026-12-06); the parent's live-browser pass extracted 30/30 Open rows (portal's own reported total) on 2026-12-06, stored as the extraction input inputs/pei-tenders.json (converter: ~/workspace/tenders-expansion/browser-lane/convert_ns_pei.py), consumed by build_list on every build; all 30 published in republication #9. DEDUPE vs CanadaBuys measured at integration: 0 duplicates by reference and 0 by normalized title — despite the province's statement that its rows largely duplicate CanadaBuys, none of the 30 matched the current CanadaBuys feed on either key, so all 30 are new. The old /en/topic/tenders URL is dead (registry URL updated to the working listing). Rows link to the listing page (detail URLs not captured); closing times as listed, no timezone guessed.",
+   "ingest": "TENDERS1 pipeline (browser-extraction store)",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   },

@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-07T06:20:08+00:00",
- "total": 4841,
+ "generated": "2026-12-07T06:21:31+00:00",
+ "total": 4871,
  "sources": [
   {
    "id": "austin-afo",
@@ -159,6 +159,12 @@
    "carried": false
   },
   {
+   "id": "pei-tenders",
+   "fetchedAt": "2026-12-07T05:44:00Z",
+   "count": 30,
+   "carried": false
+  },
+  {
    "id": "phl-hub",
    "fetchedAt": "2026-12-07T05:59:51+00:00",
    "count": 93,
@@ -190,8 +196,8 @@
   }
  ],
  "jobTypeCounts": {
-  "other": 2561,
-  "construction": 1344,
+  "other": 2589,
+  "construction": 1346,
   "consulting": 470,
   "subcontractor-trades": 414,
   "gis-data": 253,
@@ -210,9 +216,9 @@
   },
   {
    "path": "parts/part-002.json",
-   "bytes": 3283721,
-   "sha256": "097b426e852f32cd1f9a1f54a3a2387496f6094876397b5d8935dd40ee655e30",
-   "count": 3191
+   "bytes": 3309489,
+   "sha256": "b2f81d47ce35b804d02f1535f057e8e75ba08c6c7c9264ce44fea67bf3991b07",
+   "count": 3221
   }
  ]
 }
