@@ -97,7 +97,11 @@ def parse_scbo_category(text: str, category: str = "", edition_url: str = SCBO_I
         reference = f.get("Project Number", "")
         if not title:
             continue
-        key = reference or title
+        # Ads whose Project Number is literally "n/a" (5 of 25 in the
+        # 2026-12-06 Architectural/Engineering edition) share that string;
+        # dedupe on the title for them or they collapse into one row.
+        usable_ref = reference if reference and reference.lower() != "n/a" else ""
+        key = usable_ref or title
         if key in seen:
             continue
         seen.add(key)
@@ -109,7 +113,7 @@ def parse_scbo_category(text: str, category: str = "", edition_url: str = SCBO_I
         if f.get("Telephone"):
             contact["phone"] = f["Telephone"]
         tenders.append({
-            "id": "scbo:" + (reference or re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")),
+            "id": "scbo:" + (usable_ref or re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")),
             "source": "scbo",
             "country": "US",
             "title": title,

@@ -67,7 +67,16 @@ def build(input_dir: Path, output_dir: Path, now: dt.datetime | None = None) -> 
 
     for path in sorted(input_dir.glob("*.json")):
         doc = json.loads(path.read_text(encoding="utf-8"))
-        rows = classify_all(doc.get("rows") or [])
+        raw_rows = doc.get("rows") or []
+        for r in raw_rows:
+            # Some readers emit mentions as plain strings; the shared
+            # classifier reads the {key,label,quotes} shape. Normalize
+            # here, once, so no reader can break the build.
+            if isinstance(r, dict):
+                r["mentions"] = [
+                    m if isinstance(m, dict) else {"key": "note", "label": "Note", "quotes": [str(m)]}
+                    for m in (r.get("mentions") or [])]
+        rows = classify_all(raw_rows)
         seen, kept = set(), []
         for r in rows:
             if r.get("id") in seen or not still_open(r, now):
