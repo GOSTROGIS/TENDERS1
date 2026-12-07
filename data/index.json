@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T09:48:01+00:00",
+ "generated": "2026-12-07T14:30:08+00:00",
  "total": 6671,
  "sources": [
   {
@@ -101,7 +101,7 @@
   {
    "id": "commbuys",
    "fetchedAt": "2026-12-07T09:37:00Z",
-   "count": 836,
+   "count": 815,
    "carried": false
   },
   {
@@ -113,7 +113,7 @@
   {
    "id": "dcocp",
    "fetchedAt": "2026-12-07T05:59:51+00:00",
-   "count": 24,
+   "count": 23,
    "carried": false
   },
   {
@@ -125,7 +125,7 @@
   {
    "id": "houston-beaconbid",
    "fetchedAt": "2026-12-07T09:40:00Z",
-   "count": 24,
+   "count": 22,
    "carried": false
   },
   {
@@ -161,7 +161,7 @@
   {
    "id": "nc-evp",
    "fetchedAt": "2026-12-07T07:55:00Z",
-   "count": 260,
+   "count": 252,
    "carried": false
   },
   {
@@ -173,7 +173,7 @@
   {
    "id": "nyc-crol",
    "fetchedAt": "2026-12-07T05:15:42+00:00",
-   "count": 150,
+   "count": 149,
    "carried": false
   },
   {
@@ -185,7 +185,7 @@
   {
    "id": "or-oregonbuys",
    "fetchedAt": "2026-12-07T07:47:00Z",
-   "count": 154,
+   "count": 153,
    "carried": false
   },
   {
@@ -203,7 +203,13 @@
   {
    "id": "scbo",
    "fetchedAt": "2026-12-07T05:15:42+00:00",
-   "count": 449,
+   "count": 443,
+   "carried": false
+  },
+  {
+   "id": "sf-citypartner",
+   "fetchedAt": "2026-12-07T10:03:00Z",
+   "count": 59,
    "carried": false
   },
   {
@@ -215,13 +221,13 @@
   {
    "id": "usfs",
    "fetchedAt": "2026-12-07T06:17:19+00:00",
-   "count": 66,
+   "count": 64,
    "carried": false
   },
   {
    "id": "va-eva",
    "fetchedAt": "2026-12-07T09:43:13Z",
-   "count": 502,
+   "count": 485,
    "carried": false
   },
   {
@@ -232,14 +238,14 @@
   }
  ],
  "jobTypeCounts": {
-  "other": 4094,
-  "construction": 1506,
-  "consulting": 517,
+  "other": 4098,
+  "construction": 1504,
+  "consulting": 519,
   "subcontractor-trades": 465,
   "gis-data": 279,
-  "business-management": 255,
+  "business-management": 253,
   "web-development": 209,
-  "forestry": 202,
+  "forestry": 200,
   "construction-management": 154,
   "marketing": 89
  },
@@ -252,15 +258,15 @@
   },
   {
    "path": "parts/part-002.json",
-   "bytes": 3331536,
-   "sha256": "864184032c7b1f6107bff4f8b115f5de4f58e87cb4a8f6bf6681fc368ad0b7be",
-   "count": 3252
+   "bytes": 3331195,
+   "sha256": "bb917b2e67a11d59bea4e133cb7ccadc4f81256635e8c518e4d7e247c6959c6e",
+   "count": 3251
   },
   {
    "path": "parts/part-003.json",
-   "bytes": 1762885,
-   "sha256": "e4625d7ac24f8596cd805f9eb7f14c2ce01ce85a257e00c60ea20a342e6bbc90",
-   "count": 1769
+   "bytes": 1783079,
+   "sha256": "f94474e3492c3b137bca49ab5876ab8c98c5b503b349fd30190e99f9d0b23f96",
+   "count": 1770
   }
  ]
 }
