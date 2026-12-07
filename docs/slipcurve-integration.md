@@ -27,6 +27,23 @@ block from `taxonomy/taxonomy.json` (it had drifted: consulting was
 missing "consultation", forestry "bois d'oeuvre"). The block is
 generated, never hand-edited.
 
+Filter-streamlining follow-up, 2026-12-07 (Gabriel's directive:
+cascading filters, nothing hard-coded), on GOSTROGIS/SLIPCURVE, each
+commit pushed and read back from origin, suite 266 tests OK:
+
+- `b08e3c77` — engine: the JS taxonomy mirror regained its labels
+  (verbatim from `taxonomy/taxonomy.json`, incl. the `other` entry);
+  `jobTypeOptions` / `regionOptions(rows, country)` / `placesOf`
+  added on the Source/Province option-model pattern.
+- `b21b246b` — board: the Country control cascades into Region and
+  Province (see Board §2); the Job type options are built from the
+  taxonomy, no longer hard-coded in the page; Force refresh's cache
+  bust covers the funnel read (index + parts) as well as the legacy
+  snapshot; the zero-results state offers Clear all filters.
+- `b81faaa4` — tests: BrowserCascadeFilters pins the cascade and the
+  taxonomy-driven options; two wiring re-pins and one expired-fixture
+  repair, all enumerated in the commit.
+
 ## Compatibility check (run after every republication or format change)
 
 `tests/test_funnel_contract.py` in this repo fails loudly if the two
@@ -65,17 +82,31 @@ wrong total all reject so the board falls back).
 
 1. Published rows load funnel-first (above); the live relay overlays
    and the Extract SAM.gov button work exactly as before.
-2. Filter bar: job type (the 9 taxonomy types + Other), country,
-   province/state, source/family, buyer, notice type, method,
-   published-since date, closing date range (plus the pre-existing
-   closes-within), Indigenous/set-aside-only chip, estimated-value-
-   present chip, keyword search (buyer is in the search haystack and
-   has its own field). Filters are presentation-only; the unfiltered
-   list is the default view, and a row is excluded only when the
-   reader actively filters on a field it lacks. Missing values show
-   as 'n/a' on the card (estimated value always shows, 'n/a' when the
-   notice publishes none). Rows arriving untagged (the legacy list)
-   are classified at rebuild, so the job-type filter works there too.
+2. Filter bar: job type (the taxonomy types, options built from the
+   taxonomy itself with per-type row counts — never a hard-coded list
+   in the page), country, province/state, source/family, buyer, notice
+   type, method, published-since date, closing date range (plus the
+   pre-existing closes-within), Indigenous/set-aside-only chip,
+   estimated-value-present chip, keyword search (buyer is in the
+   search haystack and has its own field). The geographic controls
+   cascade (2026-12-07): Country is the parent — Region and Province
+   refill from the selected country's rows alone, so Canada offers
+   Canadian regions/provinces only and the United States US states
+   only (the Province control is disabled under a US selection); with
+   no country selected the regions arrive grouped under Canada /
+   United States. An incompatible region selection resets to All on
+   the switch. Every enumerated option list (source, region,
+   province, job type, notice type, method) is derived from the
+   loaded rows at runtime; nothing tender-shaped is hard-coded in the
+   board. Force refresh re-reads the whole funnel (index + parts)
+   no-store behind a cache-buster, not just the legacy snapshot. The
+   zero-results state offers Clear all filters. Filters are
+   presentation-only; the unfiltered list is the default view, and a
+   row is excluded only when the reader actively filters on a field
+   it lacks. Missing values show as 'n/a' on the card (estimated
+   value always shows, 'n/a' when the notice publishes none). Rows
+   arriving untagged (the legacy list) are classified at rebuild, so
+   the job-type filter works there too.
 
 ## Scope gates — removed, enumerated (Gabriel's directive, 2026-12-06)
 
