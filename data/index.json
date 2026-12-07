@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-07T09:45:27+00:00",
- "total": 5835,
+ "generated": "2026-12-07T09:48:01+00:00",
+ "total": 6671,
  "sources": [
   {
    "id": "austin-afo",
@@ -96,6 +96,12 @@
    "id": "chicago",
    "fetchedAt": "2026-12-07T05:59:51+00:00",
    "count": 46,
+   "carried": false
+  },
+  {
+   "id": "commbuys",
+   "fetchedAt": "2026-12-07T09:37:00Z",
+   "count": 836,
    "carried": false
   },
   {
@@ -226,14 +232,14 @@
   }
  ],
  "jobTypeCounts": {
-  "other": 3329,
-  "construction": 1484,
-  "consulting": 503,
-  "subcontractor-trades": 452,
-  "gis-data": 266,
-  "business-management": 251,
-  "web-development": 206,
-  "forestry": 199,
+  "other": 4094,
+  "construction": 1506,
+  "consulting": 517,
+  "subcontractor-trades": 465,
+  "gis-data": 279,
+  "business-management": 255,
+  "web-development": 209,
+  "forestry": 202,
   "construction-management": 154,
   "marketing": 89
  },
@@ -246,15 +252,15 @@
   },
   {
    "path": "parts/part-002.json",
-   "bytes": 3331097,
-   "sha256": "1c4663944d327188a27bf9d2d9835c6c0287d5d0d483fced1e11076cee9eaf6c",
-   "count": 3283
+   "bytes": 3331536,
+   "sha256": "864184032c7b1f6107bff4f8b115f5de4f58e87cb4a8f6bf6681fc368ad0b7be",
+   "count": 3252
   },
   {
    "path": "parts/part-003.json",
-   "bytes": 813631,
-   "sha256": "451bd0c6e90c77bcc6f5deae8e6a6940c0d0070ad187c06fa34a8522c25c1142",
-   "count": 902
+   "bytes": 1762885,
+   "sha256": "e4625d7ac24f8596cd805f9eb7f14c2ce01ce85a257e00c60ea20a342e6bbc90",
+   "count": 1769
   }
  ]
 }
