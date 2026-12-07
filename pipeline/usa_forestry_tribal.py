@@ -86,11 +86,22 @@ def fetch_odf() -> tuple[list[dict], str]:
     return rows, f"{len(rows)} prospectus rows (past openings drop at build)"
 
 
+def _normalize(rows: list[dict]) -> list[dict]:
+    """The shared classifier reads mentions as {key,label,quotes} dicts
+    (the SlipCurve row shape); these readers emit plain strings. Convert
+    at the glue layer so every published row carries the one shape."""
+    for r in rows:
+        r["mentions"] = [
+            m if isinstance(m, dict) else {"key": "note", "label": "Note", "quotes": [str(m)]}
+            for m in (r.get("mentions") or [])]
+    return rows
+
+
 FETCHERS = {
-    "cherokee": fetch_cherokee,
-    "navajo": fetch_navajo,
-    "wa-dnr": fetch_wa_dnr,
-    "mn-dnr": fetch_mn_dnr,
-    "usfs": fetch_usfs,
-    "odf": fetch_odf,
+    "cherokee": lambda: (lambda rows, note: (_normalize(rows), note))(*fetch_cherokee()),
+    "navajo": lambda: (lambda rows, note: (_normalize(rows), note))(*fetch_navajo()),
+    "wa-dnr": lambda: (lambda rows, note: (_normalize(rows), note))(*fetch_wa_dnr()),
+    "mn-dnr": lambda: (lambda rows, note: (_normalize(rows), note))(*fetch_mn_dnr()),
+    "usfs": lambda: (lambda rows, note: (_normalize(rows), note))(*fetch_usfs()),
+    "odf": lambda: (lambda rows, note: (_normalize(rows), note))(*fetch_odf()),
 }
