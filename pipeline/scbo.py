@@ -90,7 +90,8 @@ def parse_scbo_category(text: str, category: str = "", edition_url: str = SCBO_I
         # measured 2026-12-06).
         if ("Project Name:" in block or "Ad Title:" in block
                 or "Notice Of Intent To Sole Source By:" in block
-                or "Notice Of Emergency Procurement By:" in block):
+                or "Notice Of Emergency Procurement By:" in block
+                or "<b>Notice:</b>" in block):
             if current:
                 chunks.append(current)
             current = block
@@ -105,6 +106,9 @@ def parse_scbo_category(text: str, category: str = "", edition_url: str = SCBO_I
             continue
         if "Notice Of Intent To Sole Source By" in f or "Notice Of Emergency Procurement By" in f:
             tenders.append(_scbo_row_c(f, chunk, category, edition_url))
+            continue
+        if "Notice" in f and "Project Name" not in f:
+            tenders.append(_scbo_row_d(f, category, edition_url))
             continue
         title = f.get("Project Name", "")
         reference = f.get("Project Number", "")
@@ -126,6 +130,15 @@ def parse_scbo_category(text: str, category: str = "", edition_url: str = SCBO_I
             continue
         seen[key] = len(tenders)
         tenders.append(_scbo_row(f, title, reference, usable_ref, category, edition_url))
+    # Distinct ads can still collide on id (truncated slugs; measured in
+    # the IT, Services and For Sale editions) — suffix repeats so the
+    # build's by-id dedupe never silently drops a real ad.
+    counts: dict[str, int] = {}
+    for row in tenders:
+        base = row["id"]
+        counts[base] = counts.get(base, 0) + 1
+        if counts[base] > 1:
+            row["id"] = f"{base}-{counts[base]}"
     return tenders
 
 
@@ -137,7 +150,42 @@ def scbo_ad_count(text: str) -> int:
     blocks = re.findall(r"<div class=\"adata\">.*?(?=<div class=\"adata\">|\Z)", text or "", re.S)
     return sum(1 for b in blocks if "Project Name:" in b or "Ad Title:" in b
                or "Notice Of Intent To Sole Source By:" in b
-               or "Notice Of Emergency Procurement By:" in b)
+               or "Notice Of Emergency Procurement By:" in b
+               or "<b>Notice:</b>" in b)
+
+
+def _scbo_row_d(f: dict, category: str, edition_url: str) -> dict:
+    """The Notices format (Cooperative Purchasing edition): Notice is the
+    title, Agency/Owner the buyer, Information the body. No closing date
+    or solicitation number is printed — never guessed."""
+    title = f.get("Notice", "")
+    slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:64]
+    return {
+        "id": "scbo:notice-" + slug,
+        "source": "scbo",
+        "country": "US",
+        "title": title,
+        "reference": "",
+        "solicitation": "",
+        "buyer": f.get("Agency/Owner", ""),
+        "buyerRegion": "South Carolina",
+        "regions": ["South Carolina"],
+        "stateCode": "SC",
+        "noticeType": category,
+        "method": "",
+        "selection": "",
+        "tradeAgreements": [],
+        "opportunityRegions": ["South Carolina"],
+        "commodities": [category] if category else [],
+        "published": _date(f.get("Ad Publish Date", "")),
+        "closes": "",
+        "estimatedValue": "n/a",
+        "contact": {},
+        "url": edition_url,
+        "documents": [],
+        "description": f.get("Information", "")[:2400],
+        "mentions": [],
+    }
 
 
 def _scbo_row_c(f: dict, chunk: str, category: str, edition_url: str) -> dict:
