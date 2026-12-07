@@ -1,16 +1,22 @@
 {
- "generated": "2026-12-07T04:52:11+00:00",
- "total": 4092,
+ "generated": "2026-12-07T05:33:26+00:00",
+ "total": 4616,
  "sources": [
   {
+   "id": "austin-afo",
+   "fetchedAt": "2026-12-07T05:15:42+00:00",
+   "count": 22,
+   "carried": false
+  },
+  {
    "id": "bmmb",
-   "fetchedAt": "2026-12-07T04:47:10+00:00",
+   "fetchedAt": "2026-12-07T05:15:42+00:00",
    "count": 10,
    "carried": false
   },
   {
    "id": "canadabuys",
-   "fetchedAt": "2026-12-07T04:47:10+00:00",
+   "fetchedAt": "2026-12-07T05:15:42+00:00",
    "count": 919,
    "carried": false
   },
@@ -82,95 +88,125 @@
   },
   {
    "id": "cherokee",
-   "fetchedAt": "2026-12-07T04:47:10+00:00",
+   "fetchedAt": "2026-12-07T05:15:42+00:00",
    "count": 29,
    "carried": false
   },
   {
+   "id": "chicago",
+   "fetchedAt": "2026-12-07T05:15:42+00:00",
+   "count": 46,
+   "carried": false
+  },
+  {
    "id": "ctsource",
-   "fetchedAt": "2026-12-07T04:47:10+00:00",
-   "count": 170,
+   "fetchedAt": "2026-12-07T05:15:42+00:00",
+   "count": 167,
    "carried": false
   },
   {
    "id": "dcocp",
-   "fetchedAt": "2026-12-07T04:47:10+00:00",
+   "fetchedAt": "2026-12-07T05:15:42+00:00",
    "count": 24,
    "carried": false
   },
   {
    "id": "ga-gpr",
-   "fetchedAt": "2026-12-07T04:47:10+00:00",
+   "fetchedAt": "2026-12-07T05:15:42+00:00",
    "count": 460,
    "carried": false
   },
   {
+   "id": "la-ramp",
+   "fetchedAt": "2026-12-07T05:15:42+00:00",
+   "count": 215,
+   "carried": false
+  },
+  {
    "id": "mn-dnr",
-   "fetchedAt": "2026-12-07T04:47:10+00:00",
+   "fetchedAt": "2026-12-07T05:15:42+00:00",
    "count": 59,
    "carried": false
   },
   {
    "id": "navajo",
-   "fetchedAt": "2026-12-07T04:47:10+00:00",
+   "fetchedAt": "2026-12-07T05:15:42+00:00",
    "count": 26,
    "carried": false
   },
   {
    "id": "nbon",
-   "fetchedAt": "2026-12-07T04:47:10+00:00",
+   "fetchedAt": "2026-12-07T05:15:42+00:00",
    "count": 96,
    "carried": false
   },
   {
+   "id": "nyc-crol",
+   "fetchedAt": "2026-12-07T05:15:42+00:00",
+   "count": 150,
+   "carried": false
+  },
+  {
    "id": "odf",
-   "fetchedAt": "2026-12-07T04:47:10+00:00",
+   "fetchedAt": "2026-12-07T05:15:42+00:00",
    "count": 0,
    "carried": false
   },
   {
+   "id": "phl-hub",
+   "fetchedAt": "2026-12-07T05:15:42+00:00",
+   "count": 93,
+   "carried": false
+  },
+  {
    "id": "scbo",
-   "fetchedAt": "2026-12-07T04:47:10+00:00",
-   "count": 449,
+   "fetchedAt": "2026-12-07T05:15:42+00:00",
+   "count": 450,
+   "carried": false
+  },
+  {
+   "id": "txdot-facilities",
+   "fetchedAt": "2026-12-07T05:15:42+00:00",
+   "count": 0,
    "carried": false
   },
   {
    "id": "usfs",
-   "fetchedAt": "2026-12-07T04:47:10+00:00",
+   "fetchedAt": "2026-12-07T05:15:42+00:00",
    "count": 0,
    "carried": false
   },
   {
    "id": "wa-dnr",
-   "fetchedAt": "2026-12-07T04:47:10+00:00",
+   "fetchedAt": "2026-12-07T05:15:42+00:00",
    "count": 23,
    "carried": false
   }
  ],
  "jobTypeCounts": {
-  "other": 2062,
-  "construction": 1229,
-  "consulting": 440,
-  "subcontractor-trades": 395,
-  "gis-data": 244,
-  "business-management": 206,
-  "web-development": 196,
-  "construction-management": 144,
-  "forestry": 125,
-  "marketing": 73
+  "other": 2421,
+  "construction": 1336,
+  "consulting": 465,
+  "subcontractor-trades": 408,
+  "gis-data": 253,
+  "business-management": 233,
+  "web-development": 202,
+  "construction-management": 146,
+  "forestry": 127,
+  "marketing": 77
  },
  "parts": [
   {
    "path": "parts/part-001.json",
-   "bytes": 3401874,
-   "sha256": "9391392c07ed53de837380b13787b4e546706def68cc193365b52535ed011ea8",
-   "count": 1660
+   "bytes": 3402446,
+   "sha256": "d4927c4f46e44faee7738d30aec3bc0029d412ce8ad249c38847215e12debb5e",
+   "count": 1650
   },
   {
    "path": "parts/part-002.json",
-   "bytes": 2570302,
-   "sha256": "897bd669687b36a627a87dff6458f55216b03b70c1a0e67388fa125a27e4de7a",
-   "count": 2432
+   "bytes": 3098536,
+   "sha256": "b423189824a42d5aa8d2b1fea16da7787a210f9f4988653281af4e1425f38d82",
+   "count": 2966
   }
  ]
 }

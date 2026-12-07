@@ -70,7 +70,7 @@ def fetch_nyc_crol() -> tuple[list[dict], str]:
     raw, offset = [], 0
     while True:
         url = NYC_FEED + "?" + urllib.parse.urlencode(
-            {"$where": where, "$order": "start_date", "$limit": 1000, "$offset": offset})
+            {"$where": where, "$order": "request_id", "$limit": 1000, "$offset": offset})
         batch = None
         for attempt in range(3):  # Socrata sheds this dataset intermittently (503s)
             try:
