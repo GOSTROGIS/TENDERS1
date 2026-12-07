@@ -17404,7 +17404,7 @@
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   },
   {
-   "id": "ns-procurement",
+   "id": "ns-portal",
    "family": "new-census-2026-12-06",
    "familyName": "Nova Scotia Procurement Portal",
    "tenant": "",
@@ -17412,10 +17412,10 @@
    "country": "CA",
    "provinceState": "NS",
    "region": "",
-   "url": "https://procurement-portal.novascotia.ca/tenders",
+   "url": "https://procurement-portal.novascotia.ca/",
    "access": "public; JS-rendered",
-   "status": "browser-lane required — re-probed 2026-12-06: list page returns a 2,918-byte JS shell (no rows); env.js exposes BASE_API_URL https://procurement-portal.novascotia.ca/procurementui but direct API probes were WAF-rejected (\"Request Rejected\", support IDs 1940417652601236763 / 1940417652609061544). Needs a live-browser session to capture the real XHR; not server-fetchable.",
-   "ingest": "see status",
+   "status": "live via BROWSER EXTRACTION — the portal's API is POST-only and WAF-rejects server fetchers (measured 2026-12-06); the parent's live-browser pass extracted 159/159 Open rows (portal's own reported total) on 2026-12-06, stored as the extraction input inputs/ns-portal.json (converter: ~/workspace/tenders-expansion/browser-lane/convert_ns_pei.py) and consumed by build_list on every build. 157 published in republication #8: 2 rows close 2026-12-07 and shed under the standing date-only still-open rule. 15 listing-truncated buyers are 'n/a' (NOT pattern-assumed). Closes are date-only as listed (times live on detail pages). Re-extraction is a browser pass; the API pattern (POST /procurementui/tenders, status Open, sort Posted DESC) is recorded for a future fetcher attempt.",
+   "ingest": "TENDERS1 pipeline (browser-extraction store)",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   },

@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-07T06:19:18+00:00",
- "total": 4684,
+ "generated": "2026-12-07T06:20:08+00:00",
+ "total": 4841,
  "sources": [
   {
    "id": "austin-afo",
@@ -141,6 +141,12 @@
    "carried": false
   },
   {
+   "id": "ns-portal",
+   "fetchedAt": "2026-12-07T05:44:00Z",
+   "count": 157,
+   "carried": false
+  },
+  {
    "id": "nyc-crol",
    "fetchedAt": "2026-12-07T05:15:42+00:00",
    "count": 150,
@@ -184,16 +190,16 @@
   }
  ],
  "jobTypeCounts": {
-  "other": 2422,
-  "construction": 1338,
-  "consulting": 467,
-  "subcontractor-trades": 407,
+  "other": 2561,
+  "construction": 1344,
+  "consulting": 470,
+  "subcontractor-trades": 414,
   "gis-data": 253,
-  "business-management": 233,
+  "business-management": 234,
   "web-development": 202,
   "forestry": 193,
   "construction-management": 147,
-  "marketing": 76
+  "marketing": 78
  },
  "parts": [
   {
@@ -204,9 +210,9 @@
   },
   {
    "path": "parts/part-002.json",
-   "bytes": 3150934,
-   "sha256": "9b0b5d243c4ebad5483893d84bc3031adcbb137e9cb0db72b2f9f0c03a647034",
-   "count": 3034
+   "bytes": 3283721,
+   "sha256": "097b426e852f32cd1f9a1f54a3a2387496f6094876397b5d8935dd40ee655e30",
+   "count": 3191
   }
  ]
 }
