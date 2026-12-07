@@ -1,0 +1,1461 @@
+
+	<!DOCTYPE html>
+	<!--[if IE 8]> <html lang="en" class="ie8 no-js"> <![endif]-->
+	<!--[if IE 9]> <html lang="en" class="ie9 no-js"> <![endif]-->
+	<!--[if !IE]><!--> <html lang="en"> <!--<![endif]-->
+	
+	<!-- BEGIN HEAD -->
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<head>
+	
+	<meta charset="utf-8" />
+	<title>Austin Finance Online</title>
+	<meta content="width=device-width, initial-scale=1" name="viewport" />
+	
+	<meta content="City of Austin" name="author" />
+	
+	
+	<!-- BEGIN GLOBAL MANDATORY STYLES -->
+	<link href="https://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all" rel="stylesheet" type="text/css" />
+	<link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+	<link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.4.0/css/simple-line-icons.min.css" integrity="sha256-7O1DfUu4pybYI7uAATw34eDrgQaWGOfMV/8erfDQz/Q=" crossorigin="anonymous" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css" rel="stylesheet" type="text/css" />
+	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.13.0/css/all.css">
+	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.13.0/css/v4-shims.css">
+	<!-- BEGIN THEME GLOBAL STYLES -->
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/css/components-rounded.min.css" rel="stylesheet" id="style_components" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/css/plugins.min.css" rel="stylesheet" type="text/css" />
+	
+	<!-- BEGIN THEME LAYOUT STYLES -->
+	<link href="https://assets.austintexas.gov/financeonline/assets/layouts/layout3/css/layout.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/layouts/layout3/css/themes/default.min.css" rel="stylesheet" type="text/css" id="style_color" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/layouts/layout3/css/custom.css" rel="stylesheet" type="text/css" />
+
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	
+	<!-- BEGIN PAGE LEVEL PLUGINS -->
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/morris/morris.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/fullcalendar/fullcalendar.min.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/pages/css/about.min.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/datatables/datatables.min.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/pages/css/profile.min.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/pages/css/pricing.min.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/select2/css/select2.min.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/select2/css/select2-bootstrap.min.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-multi-select/css/multi-select.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-daterangepicker/daterangepicker.min.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/fancybox/source/jquery.fancybox.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-file-upload/blueimp-gallery/blueimp-gallery.min.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-file-upload/css/jquery.fileupload.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-file-upload/css/jquery.fileupload-ui.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-markdown/css/bootstrap-markdown.min.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/cubeportfolio/css/cubeportfolio.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-toastr/toastr.min.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/typeahead/typeahead.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-select/css/bootstrap-select.min.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/ion.rangeslider/css/ion.rangeSlider.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/ion.rangeslider/css/ion.rangeSlider.skinFlat.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-markdown/css/bootstrap-markdown.min.css" rel="stylesheet" type="text/css" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.10/summernote.css" integrity="sha256-3en7oGyoTD7A1GPFbWeqdIGvDlNWU5+4oWgJQE2dnQs=" crossorigin="anonymous" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-tagsinput/bootstrap-tagsinput.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-tagsinput/bootstrap-tagsinput-typeahead.css" rel="stylesheet" type="text/css" />
+	
+	<!-- BEGIN PAGE LEVEL STYLES -->
+	<link href="https://assets.austintexas.gov/financeonline/assets/pages/css/portfolio.min.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/pages/css/search.min.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/pages/css/faq.min.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/apps/css/inbox.min.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/pages/css/blog.min.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/pages/css/login-3.min.css" rel="stylesheet" type="text/css" />
+	<link href="https://assets.austintexas.gov/financeonline/assets/pages/css/error.min.css" rel="stylesheet" type="text/css" />
+	<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+	
+	<link rel="shortcut icon" href="https://assets.austintexas.gov/financeonline/images/favicon.ico" />
+	<style> 
+		#google_translate_element { height: 26px !important; overflow: hidden !important; }
+		.popovers {z-index: 1061 !important; /* Ensure popovers appear above the modal */ }
+		.tooltip.show, .tooltip-inner {text-align: left;}
+	</style>
+	</head>
+	
+	<body class="page-container-bg-solid page-header-menu-fixed">
+		<!-- BEGIN HEADER -->
+		<div class="page-header">
+			<!-- BEGIN HEADER TOP -->
+			<div class="page-header-top">
+				<div class="container-fluid">
+					<!-- BEGIN LOGO -->
+					<div class="page-logo">
+						<a href="/afo/finance/">
+							<img src="https://assets.austintexas.gov/financeonline/assets/layouts/layout3/img/logo-austin-finance-online-color-small.png" alt="logo" class="logo-default">
+						</a>
+					</div>
+					<!-- END LOGO -->
+					<!-- BEGIN RESPONSIVE MENU TOGGLER -->
+					<a href="javascript:;" class="menu-toggler"></a>
+					
+						<!-- END RESPONSIVE MENU TOGGLER -->
+						
+							<!-- BEGIN TOP NAVIGATION MENU -->
+							<div class="top-menu" style="margin-top:30px">
+								<ul class="nav navbar-nav pull-right">
+									<!-- BEGIN USER LOGIN DROPDOWN -->
+									<li><a href="/afo/account_services/account/login.cfm" class="btn btn-sm green-meadow sbold" style="padding:5px 10px">Sign In</a></li>
+									<li><a href="/afo/account_services/registration/registration_user.cfm" class="btn btn-sm red-flamingo sbold" style="padding:5px 10px;margin-left:10px;">Create Account</a></li>
+									<!-- END USER LOGIN DROPDOWN -->
+								</ul>
+							</div>
+							<!-- END TOP NAVIGATION MENU -->
+						
+				</div> <!-- end container-fluid -->
+			</div> <!-- end page-header-top -->
+	
+			
+	
+			<!-- BEGIN HEADER MENU -->
+			<div class="page-header-menu">
+				<div class="container-fluid">
+					
+					<div class="hor-menu">
+						<ul class="nav navbar-nav">
+							<li class="menu-dropdown classic-menu-dropdown">
+								<a class="nav-link">PROCUREMENT</a>
+								<ul class="dropdown-menu pull-left" style="min-width: 240px">
+									<li>
+										<a href="/afo/afo_content.cfm?s=76&p=174">DOING BUSINESS WITH THE CITY</a>
+									</li>
+									<li class="dropdown-submenu">
+										<a class="nav-link">VENDORS</a>
+										<ul class="dropdown-menu">
+											<li><a href="/afo/account_services/search/">SEARCHES</a></li>
+										</ul>
+									</li>
+									<li>
+										<a href="/afo/account_services/solicitation/nolobby.cfm" class="nav-link">NO-LOBBYING REPORT</a>
+									</li>
+									<li class="dropdown-submenu">
+										<a class="nav-link">SOLICITATIONS</a>
+										<ul class="dropdown-menu">
+											<li><a href="/afo/account_services/solicitation/solicitations.cfm">ACTIVE SOLICITATIONS</a></li>
+											<li><a href="/afo/account_services/solicitation/closed_solicitations.cfm">CLOSED SOLICITATIONS</a></li>
+											<li><a href="/afo/account_services/solicitation/search.cfm">BID TAB / RESPONSE</a></li>
+										</ul>
+									</li>
+									<li class="dropdown-submenu">
+										<a class="nav-link">CONTRACTS</a>
+										<ul class="dropdown-menu">
+											<li><a href="/afo/contract_catalog/">ACTIVE CONTRACTS</a></li>
+											<li><a href="/afo/contract_catalog/RptContractsExpiring180.cfm" class="nav-link">EXPIRING CONTRACTS</a></li>
+											<li><a href="/afo/contract_catalog/OCCRPT.cfm">REPORTS</a></li>
+										</ul>
+									</li>
+									<li>
+										<a href="/afo/afo_content.cfm?s=15&amp;p=201">WAGE THEFT</a>
+									</li>
+								</ul>
+							</li>
+							<li class="menu-dropdown classic-menu-dropdown">
+								<a class="nav-link">HOTEL</a>
+								<ul class="dropdown-menu pull-left" style="min-width: 240px">
+									<li>
+										<a href="/afo/account_services/hotel/" class="nav-link">MAIN</a>
+									</li>
+									<li>
+										<a href="/afo/account_services/registration/registration_user.cfm" class="nav-link">CREATE AN ACCOUNT</a>
+									</li>
+									<li>
+										<a href="/afo/account_services/hotel/calculator.cfm" class="nav-link">OCCUPANCY TAX CALCULATOR</a>
+									</li>
+								</ul>
+							</li>
+							<li class="menu-dropdown classic-menu-dropdown">
+								<a class="nav-link">CHECKBOOK</a>
+								<ul class="dropdown-menu pull-left" style="min-width: 240px">
+									<li><a href="/afo/checkbook/" class="nav-link">MAIN</a></li>
+									<li><a href="/afo/checkbook/department/" class="nav-link">DEPARTMENT</a></li>
+									<li><a href="/afo/checkbook/category/" class="nav-link">CATEGORY</a></li>
+									<li><a href="/afo/checkbook/vendor/" class="nav-link">PAYEE</a></li>
+									<li><a href="/afo/checkbook/expense/" class="nav-link">EXPENSE CATEGORY</a></li>
+									<li><a href="/afo/checkbook/register/" class="nav-link">PAYMENT REGISTER</a></li>
+								</ul>
+							</li>
+						</ul>
+					</div>
+					
+	
+					
+				</div>
+			</div>
+			<!-- END HEADER MENU -->
+		</div>
+		<!-- END HEADER -->
+	
+		<!-- BEGIN CONTAINER -->
+		<div class="page-container">
+			
+	
+			<div class="well clearfix" style="margin-bottom:0">
+				<div id="google_translate_element" class="pull-right"></div>
+			</div>
+	
+			<!-- BEGIN CONTENT -->
+			<div class="page-content-wrapper clearfix">
+				<!-- BEGIN CONTENT BODY -->
+				
+  <!-- BEGIN PAGE HEAD-->
+  <div class="page-head">
+    <div class="container-fluid">
+      <!-- BEGIN PAGE TITLE -->
+      <div class="page-title">
+        <h1>ACTIVE SOLICITATIONS </h1>
+      </div>
+      <!-- END PAGE TITLE -->
+    </div>
+  </div>
+  <!-- END PAGE HEAD-->
+  <div class="alert alert-warning font-dark sbold text-center" style="margin-bottom:0">
+    <h4 class="sbold font-dark">Update to Offer Submission</h4>
+    <strong class="font-dark">All offers for City of Austin solicitations must be submitted electronically via eResponse.</strong>
+  </div>
+  <!-- BEGIN PAGE CONTENT BODY -->
+  <div class="page-content">
+    <div class="container-fluid">
+      <!-- BEGIN PAGE CONTENT INNER -->
+      <div class="page-content-inner">
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12">
+            <div class="portlet light">
+              <div class="portlet-title">
+                <div class="caption font-dark">
+                  <i class="icon-settings font-dark"></i>
+                  <span class="caption-subject bold uppercase">List of Active Solicitations</span>
+                  <span id="styleSearch">
+                    <input type="Text" id="filterTextBox" class="input-large form-control" placeholder="Search for specific open solicitation" style="margin-top:10px;" />
+                  </span>
+                  <span style="margin-top:5px;">
+                    <form name="search_cat" style="margin-top:10px;">
+                      <select class="form-control input-large" name="ccat" onchange="submit();">
+                        <option value="View All"><a href="https://financeonline.austintexas.gov/afo/account_services/solicitation/solicitations.cfm" target="_blank">View All</a></option>
+                        <option value="120" >Construction</option>
+                        <option value="110" >Electric Utility</option>
+                        <option value="160" >Waste</option>
+                        <option value="090" >General Services</option>
+                        <option value="080" >Health and Safety</option>
+                        <option value="070" >Facilities and Grounds</option>
+                        <option value="050" >Information Technology</option>
+                        <option value="040" >Industrial and MRO</option>
+                        <option value="140" >General Goods</option>
+                        <option value="150" >General Administrative</option>
+                        <option value="010" >Mobility</option>
+                      </select>
+                    </form>
+                  </span>
+                </div> <!-- end caption -->
+                <table class="table pull-right" style="width:25%">
+                  <tr>
+                    <td style="text-align:right">
+                      <a target="_blank" style="color:#fff" class="btn btn-sm bg-green-sharp" href="https://assets.austintexas.gov/purchase/downloads/Submitting-Offers-in-AFO.pdf">
+                        <i class="fa fa-gavel"></i>&nbsp;eResponse Instructions
+                      </a>
+                    </td>
+                    <td style="text-align:right;padding-top:0px;">
+                      <a target="_blank" href="excel_solicitations.cfm?ccat=View All">
+                        <span style="font-size:2.5em;color:green;">
+                          <i class="fa fa-file-excel-o" aria-hidden="true" title="Download active solicitations as a spreadsheet."></i>
+                        </span>
+                      </a>
+                    </td>
+                    <td></td>
+                  </tr>
+                </table>
+              </div> <!-- end port-title -->
+
+              <div class="portlet-body">
+                
+                    <div class="well parent">
+                      <div class="td-space-left clearfix child">
+                        
+                          <i style="margin-bottom:0;" class="fas fa-tools thumbnail" title="Industrial and MRO contracts include general maintenance and repair, building supplies, sand/gravel/aggregate, non-medical test equipment, chillers, generators, industrial equipment and associated professional services."></i>
+                        
+                        <strong><a href="solicitation_details.cfm?sid=144761">IFB 2200 AAM1025</a></strong>&nbsp;
+                        <a class="btn btn-xs btn-info pull-right" href="solicitation_details.cfm?sid=144761">View Details</a>
+                        <div style="border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:10px 0;text-align:right;">
+                          Due Date: <strong>12/08/2026 at  2PM</strong>
+                        </div>
+                        <strong>ROLLOFF HAULING AND GRIT DISPOSAL SERVICES</strong>
+                        <br />Establish a Contract for transporting, handling, and disposing of materials in City owned 20 yard roll offs and for obtaining a leased 10 yard roll off, with all containers used for grit, screenings, and debris from Austin Water operations<br />
+                        
+                      </div>
+                    </div>
+                  
+                    <div class="well parent">
+                      <div class="td-space-left clearfix child">
+                        
+                          <i style="margin-bottom:0;" class="fa fa-car thumbnail" title="Mobility contracts deal with anything with wheels, tracks or anything associated with transportation such as traffic specific items (cones, barricades, lights or signs), items attached to or installed in vehicles, vehicle repair, towing, aerial testing, boats, and associated professional services."></i>
+                        
+                        <strong><a href="solicitation_details.cfm?sid=144397">IFB 6200 MLJ1050</a></strong>&nbsp;
+                        <a class="btn btn-xs btn-info pull-right" href="solicitation_details.cfm?sid=144397">View Details</a>
+                        <div style="border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:10px 0;text-align:right;">
+                          Due Date: <strong>12/08/2026 at  2PM</strong>
+                        </div>
+                        <strong>Bike Lane Delineators and Speed Management Devices</strong>
+                        <br />Bike/pedestrian devices for citywide projects. $120,000/year<br />
+                        
+                      </div>
+                    </div>
+                  
+                    <div class="well parent">
+                      <div class="td-space-left clearfix child">
+                        
+                          <i style="margin-bottom:0;" class="fas fa-file-contract thumbnail" title="This General Goods category applies to contracts containing finished and unfinished goods not associated with another category. (The General Goods category includes contracts for goods such as office supplies, clothing/uniforms, and books.)"></i>
+                        
+                        <strong><a href="solicitation_details.cfm?sid=144700">IFB 6200 RBB1016</a></strong>&nbsp;
+                        <a class="btn btn-xs btn-info pull-right" href="solicitation_details.cfm?sid=144700">View Details</a>
+                        <div style="border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:10px 0;text-align:right;">
+                          Due Date: <strong>12/08/2026 at  2PM</strong>
+                        </div>
+                        <strong>Traffic Signal Cables</strong>
+                        <br />The City of Austin (City) seeks to establish a contract with a contractor for the purchase of various sized traffic signal cables.<br />
+                        
+                      </div>
+                    </div>
+                  
+                    <div class="well parent">
+                      <div class="td-space-left clearfix child">
+                        
+                          <i style="margin-bottom:0;" class="fas fa-tools thumbnail" title="Industrial and MRO contracts include general maintenance and repair, building supplies, sand/gravel/aggregate, non-medical test equipment, chillers, generators, industrial equipment and associated professional services."></i>
+                        
+                        <strong><a href="solicitation_details.cfm?sid=144782">IFB 8200 BYS1063</a></strong>&nbsp;
+                        <a class="btn btn-xs btn-info pull-right" href="solicitation_details.cfm?sid=144782">View Details</a>
+                        <div style="border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:10px 0;text-align:right;">
+                          Due Date: <strong>12/08/2026 at  2PM</strong>
+                        </div>
+                        <strong>Air Compressor Preventative Maintenance Services</strong>
+                        <br />Air Compressor and Vacuum Maintenance and Repair<br />
+                        
+                      </div>
+                    </div>
+                  
+                    <div class="well parent">
+                      <div class="td-space-left clearfix child">
+                        
+                          <i style="margin-bottom:0;" class="fas fa-hospital thumbnail" title="Health and Safety contracts include medical testing, medical services, medical supplies, security services, safety equipment and testing, forensics, DNA testing, tasers, police weapons, mental health services, defibrillators and related professional services."></i>
+                        
+                        <strong><a href="solicitation_details.cfm?sid=145006">IFQ 8300 JRH1029</a></strong>&nbsp;
+                        <a class="btn btn-xs btn-info pull-right" href="solicitation_details.cfm?sid=145006">View Details</a>
+                        <div style="border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:10px 0;text-align:right;">
+                          Due Date: <strong>12/09/2026 at  5PM</strong>
+                        </div>
+                        <strong>Masterline Oxygen Booster, Vacuum Pump Kit and Adapters for Austin Fire</strong>
+                        <br />Masterline Oxygen Booster, Vacuum Pump Kit and Adapters to be used to fill oxygen cylinders in the new re-breather air packs.<br />
+                        
+                      </div>
+                    </div>
+                  
+                    <div class="well parent">
+                      <div class="td-space-left clearfix child">
+                        
+                          <i style="margin-bottom:0;" class="fas fa-recycle thumbnail" title="Waste contracts include composting and recycling, disposal services, garbage and landfill and related professional services."></i>
+                        
+                        <strong><a href="solicitation_details.cfm?sid=144610">IFB 5000 RGW1027REBID</a></strong>&nbsp;
+                        <a class="btn btn-xs btn-info pull-right" href="solicitation_details.cfm?sid=144610">View Details</a>
+                        <div style="border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:10px 0;text-align:right;">
+                          Due Date: <strong>12/10/2026 at  2PM</strong>
+                        </div>
+                        <strong>Collection, Hauling, & Disposal of Waste at City Facilities</strong>
+                        <br />The City of Austin (“City”) seeks a qualified Contractor or Contractor(s) with experience collecting and transporting of landfill trash, single-stream recycling, baled cardboard, compostable materials (including food scraps), bulk items, construction and demolition debris, which may be generated at City facilities and a variety of special public events and/or festivals. <br />
+                        
+                      </div>
+                    </div>
+                  
+                    <div class="well parent">
+                      <div class="td-space-left clearfix child">
+                        
+                          <i style="margin-bottom:0;" class="fas fa-hard-hat thumbnail" title="This category includes all construction trades and some construction related professional services as defined by Texas Government Code, Chapter 2254, Professional Services Procurement, such as architects, engineers and surveyors."></i>
+                        
+                        <strong><a href="solicitation_details.cfm?sid=143005">IFB 6100 CLMC1141</a></strong>&nbsp;
+                        <a class="btn btn-xs btn-info pull-right" href="solicitation_details.cfm?sid=143005">View Details</a>
+                        <div style="border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:10px 0;text-align:right;">
+                          Due Date: <strong>12/10/2026 at  2PM</strong>
+                        </div>
+                        <strong>John Trevino Jr. Metro Park - Phase I Development</strong>
+                        <br />This phase of development includes a wildflower meadow, invasive species removal, picnic shelters, playground amenities including nature play, trail and sidewalk connections, a formalized entry point, access road, parking, rain gardens, shade and ornamental trees, utility improvements, and a restroom.<br />
+                        
+                      </div>
+                    </div>
+                  
+                    <div class="well parent">
+                      <div class="td-space-left clearfix child">
+                        
+                          <i style="margin-bottom:0;" class="fas fa-warehouse thumbnail" title="Facilities and Grounds contracts deal with custodial services, building maintenance, alarm systems, master plans, use agreements, pest control and other related professional services."></i>
+                        
+                        <strong><a href="solicitation_details.cfm?sid=143604">IFB 7500 MAS1016</a></strong>&nbsp;
+                        <a class="btn btn-xs btn-info pull-right" href="solicitation_details.cfm?sid=143604">View Details</a>
+                        <div style="border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:10px 0;text-align:right;">
+                          Due Date: <strong>12/10/2026 at  2PM</strong>
+                        </div>
+                        <strong>Electrolyzed Water Disinfection Systems</strong>
+                        <br />The City of Austin seeks a Contractor for purchase of standalone Electrolysis Water Disinfection Systems (also known as Hypochlorous Acid (HOCL) Generator Systems or Electrolyzed Water Generators) to support daily cleaning in City facilities, including office and staff areas, restrooms, breakrooms, kitchens, animal shelters, warehouses, etc. The system shall use water and sodium chloride (salt) to produce a non-toxic electrolyzed water solution that can be used for cleaning and disinfecting on multiple surfaces. The Contractor shall provide ongoing preventive maintenance and as-needed system repairs.<br />
+                        
+                      </div>
+                    </div>
+                  
+                    <div class="well parent">
+                      <div class="td-space-left clearfix child">
+                        
+                          <i style="margin-bottom:0;" class="fa fa-car thumbnail" title="Mobility contracts deal with anything with wheels, tracks or anything associated with transportation such as traffic specific items (cones, barricades, lights or signs), items attached to or installed in vehicles, vehicle repair, towing, aerial testing, boats, and associated professional services."></i>
+                        
+                        <strong><a href="solicitation_details.cfm?sid=144459">RFP 8700 ALD3050</a></strong>&nbsp;
+                        <a class="btn btn-xs btn-info pull-right" href="solicitation_details.cfm?sid=144459">View Details</a>
+                        <div style="border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:10px 0;text-align:right;">
+                          Due Date: <strong>12/10/2026 at  2PM</strong>
+                        </div>
+                        <strong>Total Management of Dispatch, Towing, and Impound Svcs.</strong>
+                        <br />Total Management of Dispatch, Towing, and Impound Svcs. Towing, and impound Services for the Austin Police Department<br />
+                        
+                      </div>
+                    </div>
+                  
+                    <div class="well parent">
+                      <div class="td-space-left clearfix child">
+                        
+                          <i style="margin-bottom:0;" class="fas fa-plug thumbnail" title="Contracts in the Electric Utility category include power generation, power distribution, conservation/efficiency programs, utility regulatory and market consulting, customer billing and support and other related services."></i>
+                        
+                        <strong><a href="solicitation_details.cfm?sid=144833">IFB 1100 AGM1007REBID</a></strong>&nbsp;
+                        <a class="btn btn-xs btn-info pull-right" href="solicitation_details.cfm?sid=144833">View Details</a>
+                        <div style="border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:10px 0;text-align:right;">
+                          Due Date: <strong>12/15/2026 at  2PM</strong>
+                        </div>
+                        <strong>Precast Concrete Manholes Rebid</strong>
+                        <br />The City of Austin Electric Utility, dba Austin Energy, requires a qualified Contractor to supply precast concrete manholes and place each manhole in the designated excavation at the Austin Energy job site. They will be used by Austin Energy (AE) for the underground transmission, distribution, and communication systems.<br />
+                        
+                      </div>
+                    </div>
+                  
+                    <div class="well parent">
+                      <div class="td-space-left clearfix child">
+                        
+                          <i style="margin-bottom:0;" class="fas fa-hard-hat thumbnail" title="This category includes all construction trades and some construction related professional services as defined by Texas Government Code, Chapter 2254, Professional Services Procurement, such as architects, engineers and surveyors."></i>
+                        
+                        <strong><a href="solicitation_details.cfm?sid=144005">RFQS 6100 CLMP401</a></strong>&nbsp;
+                        <a class="btn btn-xs btn-info pull-right" href="solicitation_details.cfm?sid=144005">View Details</a>
+                        <div style="border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:10px 0;text-align:right;">
+                          Due Date: <strong>12/15/2026 at  2PM</strong>
+                        </div>
+                        <strong>Davis Water Treatment Plant Filter System Improvements</strong>
+                        <br />Issue a Request for Qualification to provide engineering services for the preliminary, design and construction phase services to assess the existing filter system at the Davis WTP to make recommendations for changes and improvements.<br />
+                        
+                      </div>
+                    </div>
+                  
+                    <div class="well parent">
+                      <div class="td-space-left clearfix child">
+                        
+                          <i style="margin-bottom:0;" class="fas fa-hard-hat thumbnail" title="This category includes all construction trades and some construction related professional services as defined by Texas Government Code, Chapter 2254, Professional Services Procurement, such as architects, engineers and surveyors."></i>
+                        
+                        <strong><a href="solicitation_details.cfm?sid=142008">IFB 6100 CLMC1105</a></strong>&nbsp;
+                        <a class="btn btn-xs btn-info pull-right" href="solicitation_details.cfm?sid=142008">View Details</a>
+                        <div style="border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:10px 0;text-align:right;">
+                          Due Date: <strong>12/17/2026 at  2PM</strong>
+                        </div>
+                        <strong>Distribution Getaway Duct Bank Bore at East Village subst</strong>
+                        <br />The Work shall include furnishing all tools, labor, materials, equipment, and
+miscellaneous items necessary for the complete construction of approximately 342 linear foot 36-inch jack and bore with 12-5 inch carrier pipes (grouted within the casing pipe) in ground water conditions. The work also includes 386 linear feet of 12-5 inch open cut duct bank, 79 linear feet of 2-5 inch open cut duct bank, two 12’x12’ manholes and typical erosion and sedimentation control and revegetation. Austin Energy will install the conductors at the project completion.<br />
+                        
+                      </div>
+                    </div>
+                  
+                    <div class="well parent">
+                      <div class="td-space-left clearfix child">
+                        
+                          <i style="margin-bottom:0;" class="fas fa-hard-hat thumbnail" title="This category includes all construction trades and some construction related professional services as defined by Texas Government Code, Chapter 2254, Professional Services Procurement, such as architects, engineers and surveyors."></i>
+                        
+                        <strong><a href="solicitation_details.cfm?sid=143541">IFB 6100 CLMC1159</a></strong>&nbsp;
+                        <a class="btn btn-xs btn-info pull-right" href="solicitation_details.cfm?sid=143541">View Details</a>
+                        <div style="border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:10px 0;text-align:right;">
+                          Due Date: <strong>12/17/2026 at  2PM</strong>
+                        </div>
+                        <strong>West 17th Street Water & Wastewater Pipeline Renewal</strong>
+                        <br />Rehabilitation and replacement of approximately 4,815 linear feet of existing water and 3,650 linear feet of existing wastewater lines, including the additional water and WW scope from formerly 2231.332 project, Robbins Place and West 21st. Watershed Protection Department is cost sharing in this project to replace approximately 1000-feet of stormdrain pipe due to conveyance capacity needs and structural condition of the existing stormdrain pipes in the project limits of construction.<br />
+                        
+                      </div>
+                    </div>
+                  
+                    <div class="well parent">
+                      <div class="td-space-left clearfix child">
+                        
+                          <i style="margin-bottom:0;" class="fas fa-plug thumbnail" title="Contracts in the Electric Utility category include power generation, power distribution, conservation/efficiency programs, utility regulatory and market consulting, customer billing and support and other related services."></i>
+                        
+                        <strong><a href="solicitation_details.cfm?sid=144336">RFP 1100 TLG3015</a></strong>&nbsp;
+                        <a class="btn btn-xs btn-info pull-right" href="solicitation_details.cfm?sid=144336">View Details</a>
+                        <div style="border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:10px 0;text-align:right;">
+                          Due Date: <strong>12/17/2026 at  2PM</strong>
+                        </div>
+                        <strong>Customer Relationship Management (CRM) Software Solution</strong>
+                        <br />The goal of this project is to replace the current SaaS Customer Relationship Management (CRM) System to a more innovative solution that will allow Austin 3-1-1 to provide a high level of service & support to the residents of City of Austin.<br />
+                        
+                      </div>
+                    </div>
+                  
+                    <div class="well parent">
+                      <div class="td-space-left clearfix child">
+                        
+                          <i style="margin-bottom:0;" class="fas fa-file-contract thumbnail" title="This General Goods category applies to contracts containing finished and unfinished goods not associated with another category. (The General Goods category includes contracts for goods such as office supplies, clothing/uniforms, and books.)"></i>
+                        
+                        <strong><a href="solicitation_details.cfm?sid=144661">RFP 8500 JRN3047</a></strong>&nbsp;
+                        <a class="btn btn-xs btn-info pull-right" href="solicitation_details.cfm?sid=144661">View Details</a>
+                        <div style="border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:10px 0;text-align:right;">
+                          Due Date: <strong>12/17/2026 at  2PM</strong>
+                        </div>
+                        <strong>DVD and Blu-ray Acquisition, Cataloging, and Processing Serv</strong>
+                        <br />This contract is to supply the Austin Public Library (APL) with Adult and Juvenile DVDs and Blu-rays and any potential visual media formats in English, Spanish, and other languages. Items shall be fully cataloged, added to inventory (holdings) records, and processed so they are "shelf ready" in accordance with APL's specifications and shipped to the designated APL location. <br />
+                        
+                      </div>
+                    </div>
+                  
+                    <div class="well parent">
+                      <div class="td-space-left clearfix child">
+                        
+                          <i style="margin-bottom:0;" class="fas fa-tools thumbnail" title="Industrial and MRO contracts include general maintenance and repair, building supplies, sand/gravel/aggregate, non-medical test equipment, chillers, generators, industrial equipment and associated professional services."></i>
+                        
+                        <strong><a href="solicitation_details.cfm?sid=144725">IFB 1500 MAS1014</a></strong>&nbsp;
+                        <a class="btn btn-xs btn-info pull-right" href="solicitation_details.cfm?sid=144725">View Details</a>
+                        <div style="border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:10px 0;text-align:right;">
+                          Due Date: <strong>01/07/2027 at  2PM</strong>
+                        </div>
+                        <strong>Truck Wash Equipment Maintenance and Repair Services</strong>
+                        <br />Contractor to provide routine preventative maintenance, inspection, repairs, and replacement parts, as well as on-call and emergency repairs for truck wash equipment.<br />
+                        
+                      </div>
+                    </div>
+                  
+                    <div class="well parent">
+                      <div class="td-space-left clearfix child">
+                        
+                          <i style="margin-bottom:0;" class="fas fa-hard-hat thumbnail" title="This category includes all construction trades and some construction related professional services as defined by Texas Government Code, Chapter 2254, Professional Services Procurement, such as architects, engineers and surveyors."></i>
+                        
+                        <strong><a href="solicitation_details.cfm?sid=144400">IFB 6100 CLMC1173</a></strong>&nbsp;
+                        <a class="btn btn-xs btn-info pull-right" href="solicitation_details.cfm?sid=144400">View Details</a>
+                        <div style="border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:10px 0;text-align:right;">
+                          Due Date: <strong>01/07/2027 at  2PM</strong>
+                        </div>
+                        <strong>Boggy Creek  MLK TOD Strmwater Conveyance Improvements Ph-3</strong>
+                        <br />This project completes the third phase of implementation of stormwater conveyance infrastructure improvements in the MLK-TOD funded by the Watershed Protection Department.<br />
+                        
+                      </div>
+                    </div>
+                  
+                    <div class="well parent">
+                      <div class="td-space-left clearfix child">
+                        
+                          <i style="margin-bottom:0;" class="fas fa-hard-hat thumbnail" title="This category includes all construction trades and some construction related professional services as defined by Texas Government Code, Chapter 2254, Professional Services Procurement, such as architects, engineers and surveyors."></i>
+                        
+                        <strong><a href="solicitation_details.cfm?sid=144744">IFB 6100 CLMC1181</a></strong>&nbsp;
+                        <a class="btn btn-xs btn-info pull-right" href="solicitation_details.cfm?sid=144744">View Details</a>
+                        <div style="border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:10px 0;text-align:right;">
+                          Due Date: <strong>01/07/2027 at  2PM</strong>
+                        </div>
+                        <strong>Johnson Creek and Sharon Lane Water and Wastewater Pipeline</strong>
+                        <br />The Work consists of pipeline renewal of approximately 2,166 LF of 8" wastewater line along Sharon Lane, Griswold Lane, and Woodmont Avenue, 15" wastewater line along Winsted Avenue, and 465 LF of 8" waterline on Woodmont Avenue.<br />
+                        
+                      </div>
+                    </div>
+                  
+                    <div class="well parent">
+                      <div class="td-space-left clearfix child">
+                        
+                          <i style="margin-bottom:0;" class="fas fa-warehouse thumbnail" title="Facilities and Grounds contracts deal with custodial services, building maintenance, alarm systems, master plans, use agreements, pest control and other related professional services."></i>
+                        
+                        <strong><a href="solicitation_details.cfm?sid=144805">IFB 8600 MAS1015</a></strong>&nbsp;
+                        <a class="btn btn-xs btn-info pull-right" href="solicitation_details.cfm?sid=144805">View Details</a>
+                        <div style="border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:10px 0;text-align:right;">
+                          Due Date: <strong>01/07/2027 at  2PM</strong>
+                        </div>
+                        <strong>Golf green topdressing silica sand</strong>
+                        <br />The City of Austin seeks to establish a contract with one or more qualified Contractors for the provision and delivery of golf green topdressing silica sand to be used as a surfacing material at all City golf courses.<br />
+                        
+                      </div>
+                    </div>
+                  
+                    <div class="well parent">
+                      <div class="td-space-left clearfix child">
+                        
+                          <i style="margin-bottom:0;" class="fa fa-car thumbnail" title="Mobility contracts deal with anything with wheels, tracks or anything associated with transportation such as traffic specific items (cones, barricades, lights or signs), items attached to or installed in vehicles, vehicle repair, towing, aerial testing, boats, and associated professional services."></i>
+                        
+                        <strong><a href="solicitation_details.cfm?sid=144441">IFB 8700 MAS1012</a></strong>&nbsp;
+                        <a class="btn btn-xs btn-info pull-right" href="solicitation_details.cfm?sid=144441">View Details</a>
+                        <div style="border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:10px 0;text-align:right;">
+                          Due Date: <strong>01/07/2027 at  2PM</strong>
+                        </div>
+                        <strong>Parts and Repair Services for Police Aircraft</strong>
+                        <br />A contract for refurbished, replacement and/or upgraded parts and accompanied labor for repairs/work performed for the Airbus, Bell, and Cessna aircraft operated by Austin Police.<br />
+                        
+                      </div>
+                    </div>
+                  
+                    <div class="well parent">
+                      <div class="td-space-left clearfix child">
+                        
+                          <i style="margin-bottom:0;" class="fas fa-stamp thumbnail" title="General Services contracts deal with revenue, services which could be included in more than one category, training and teaching, and professional services not associated with another category."></i>
+                        
+                        <strong><a href="solicitation_details.cfm?sid=144837">RFP 8600 MZJ3010</a></strong>&nbsp;
+                        <a class="btn btn-xs btn-info pull-right" href="solicitation_details.cfm?sid=144837">View Details</a>
+                        <div style="border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:10px 0;text-align:right;">
+                          Due Date: <strong>01/07/2027 at  2PM</strong>
+                        </div>
+                        <strong>Austin Tennis Center Management Services</strong>
+                        <br />Management and Operation of Austin Tennis Center<br />
+                        
+                      </div>
+                    </div>
+                  
+                    <div class="well parent">
+                      <div class="td-space-left clearfix child">
+                        
+                          <i style="margin-bottom:0;" class="fas fa-stamp thumbnail" title="General Services contracts deal with revenue, services which could be included in more than one category, training and teaching, and professional services not associated with another category."></i>
+                        
+                        <strong><a href="solicitation_details.cfm?sid=144836">RFP 8000 EAB3015</a></strong>&nbsp;
+                        <a class="btn btn-xs btn-info pull-right" href="solicitation_details.cfm?sid=144836">View Details</a>
+                        <div style="border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:10px 0;text-align:right;">
+                          Due Date: <strong>01/19/2027 at  2PM</strong>
+                        </div>
+                        <strong>Community Navigator Program</strong>
+                        <br />The ACME Community Navigator will expand Spanish-language outreach and provide dedicated, hands-on applicant assistance to increase equitable access to ACME funding programs<br />
+                        
+                      </div>
+                    </div>
+                  
+              </div>
+            </div> <!-- end portlet -->
+          </div> <!-- end col 9 -->
+        </div> <!-- end row -->
+
+        <div class="row">
+          <div class="col-lg-12 col-md-12 col-sm-12">
+            <div class="portlet light">
+              <div class="portlet-title">
+                <div class="caption">
+                  <i class="icon-layers font-red"></i>
+                  <span class="caption-subject font-red bold uppercase">Important Notices</span>
+                </div>
+              </div>
+              <div class="portlet-body">
+                <table class="table">
+                  <tr>
+                    <td style="text-align:center;border-right:none;font-size:30px;vertical-align:middle"><span aria-hidden="true" class="icon-action-redo"></span></td>
+                    <td valigin="top">
+                      <div>
+                        <a href="/afo/account_services/solicitation/nolobby.cfm" class="nav-link">No Lobbying Report</a>
+                      </div>
+                      The No Lobbying List contains solicitations issued by Central Procurement and all other delegated authorities.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="text-align:center;border-right:none;font-size:30px;vertical-align:middle"><span aria-hidden="true" class="icon-action-redo"></span></td>
+                    <td valign="top">All Vendors must now register with the City of Austin before they submit a bid or proposal. Please take the time to read the information in the Conflict of Interest Disclosure: <a href="https://www.austintexas.gov/services/submit-conflict-interest-form" style="text-decoration:underline" target="_blank">https://www.austintexas.gov/services/submit-conflict-interest-form</a>.</td>
+                  </tr>
+                  <tr>
+                    <td style="text-align:center;border-right:none;font-size:30px;vertical-align:middle"><span aria-hidden="true" class="icon-action-redo"></span></td>
+                    <td valign="top">City of Austin employees may not accept any gifts from vendors. Please do not offer or provide gifts or favors to City employees or to City offices. This includes paying for meals.</td>
+                  </tr>
+                  <tr>
+                    <td style="text-align:center;border-right:none;font-size:30px;vertical-align:middle"><span aria-hidden="true" class="icon-action-redo"></span></td>
+                    <td valign="top">ALL BIDS AND COMPLIANCE PLANS NOT RECEIVED PRIOR TO THE DATE AND TIME SET FORTH WILL BE RETURNED TO THE BIDDER UNOPENED.</td>
+                  </tr>
+                  <tr>
+                    <td style="text-align:center;border-right:none;font-size:30px;vertical-align:middle"><span aria-hidden="true" class="icon-action-redo"></span></td>
+                    <td valign="top"><a href="https://austin.widen.net/view/pdf/rs79jaqizh/Restricted-Vendor-List.pdf?u=ejjx7p" target="_blank">Restricted Vendor List</a></td>
+                  </tr>
+                </table>
+              </div> <!-- end portlet-body -->
+            </div> <!-- end portlet -->
+          </div> <!-- end col 12 -->
+        </div> <!-- end row -->
+      </div> <!-- END PAGE CONTENT INNER -->
+    </div> <!-- END PAGE CONTENT BODY -->
+  </div> <!-- END CONTENT BODY -->
+</div>
+<!-- END CONTAINER -->
+
+  <!-- BEGIN FOOTER -->
+  <!-- BEGIN PRE-FOOTER -->
+  <div class="page-footer">
+    <div class="container-fluid text-center">
+		<div class="col-md-3 col-xs-12" style="padding:0"><a class="btn btn-sm btn-block grey-mint" href="https://www.austintexas.gov/"><i class="fa fa-star"></i>&nbsp; AustinTexas.gov</a></div>
+		<div class="col-md-3 col-xs-12" style="padding:0"><a class="btn btn-sm btn-block grey-mint" href="https://www.austintexas.gov/services/submit-public-information-request" target="_blank"><i class="fa fa-info-circle"></i>&nbsp; Public Information Request</a></div>
+		<div class="col-md-3 col-xs-12" style="padding:0"><a class="btn btn-sm btn-block grey-mint" href="https://www.austintexas.gov/council" target="_blank"><i class="fa fa-bank"></i>&nbsp; Austin City Council Contacts</a></div>
+		<div class="col-md-3 col-xs-12" style="padding:0"><a class="btn btn-sm btn-block grey-mint" href="https://www.austintexas.gov/privacy-notice" target="_blank"><i class="fa fa-shield"></i>&nbsp; Privacy Notice</a></div>
+    </div>
+  </div>
+<div class="scroll-to-top">
+	<i class="icon-arrow-up"></i>
+</div>
+
+
+-
+
+<!-- END INNER FOOTER -->
+<!-- END FOOTER -->
+
+<!--[if lt IE 9]>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/respond.min.js"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/excanvas.min.js"></script>
+<![endif]-->
+
+<!-- BEGIN CORE PLUGINS -->
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap/js/bootstrap.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/js.cookie.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-hover-dropdown/bootstrap-hover-dropdown.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-slimscroll/jquery.slimscroll.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery.blockui.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/uniform/jquery.uniform.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-switch/js/bootstrap-switch.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-confirmation/bootstrap-confirmation.js" type="text/javascript"></script>
+<!-- END CORE PLUGINS -->
+
+<script src="https://assets.austintexas.gov/financeonline/assets/pages/scripts/jquery.tablednd.js" type="text/javascript"></script>
+
+<!-- BEGIN PAGE LEVEL PLUGINS -->
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/moment.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-daterangepicker/daterangepicker.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-timepicker/js/bootstrap-timepicker.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/morris/morris.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/morris/raphael-min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/counterup/jquery.waypoints.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/counterup/jquery.counterup.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/fullcalendar/fullcalendar.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/flot/jquery.flot.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/flot/jquery.flot.resize.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/flot/jquery.flot.categories.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-easypiechart/jquery.easypiechart.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/datatables/datatables.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-bootpag/jquery.bootpag.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/holder.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-ui/jquery-ui.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery.sparkline.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/fullcalendar/fullcalendar.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/horizontal-timeline/horozontal-timeline.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-easypiechart/jquery.easypiechart.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/select2/js/select2.full.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-multi-select/js/jquery.multi-select.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-validation/js/jquery.validate.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-validation/js/additional-methods.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-wizard/jquery.bootstrap.wizard.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-inputmask/jquery.inputmask.bundle.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery.input-ip-address-control-1.0.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/cubeportfolio/js/jquery.cubeportfolio.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/clipboard/clipboard.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-toastr/toastr.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-select/js/bootstrap-select.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-maxlength/bootstrap-maxlength.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/ion.rangeslider/js/ion.rangeSlider.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-markdown/lib/markdown.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-markdown/js/bootstrap-markdown.js" type="text/javascript"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.10/summernote.js" integrity="sha256-9tvAQTHltclSRZubN4xerdlqLhVmxj/Z311rAkOzXd0=" crossorigin="anonymous"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-knob/js/jquery.knob.js" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/js-cookie@2/src/js.cookie.min.js"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/fancybox/source/jquery.fancybox.pack.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-file-upload/js/vendor/jquery.ui.widget.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-file-upload/js/vendor/load-image.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-file-upload/js/vendor/canvas-to-blob.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-file-upload/blueimp-gallery/jquery.blueimp-gallery.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-file-upload/js/jquery.iframe-transport.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-file-upload/js/jquery.fileupload.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-file-upload/js/jquery.fileupload-process.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-file-upload/js/jquery.fileupload-image.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-file-upload/js/jquery.fileupload-audio.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-file-upload/js/jquery.fileupload-video.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-file-upload/js/jquery.fileupload-validate.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-file-upload/js/jquery.fileupload-ui.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/jquery-file-upload/js/vendor/tmpl.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/plugins/bootstrap-wizard/jquery.bootstrap.wizard.min.js" type="text/javascript"></script>
+
+<!-- BEGIN THEME GLOBAL SCRIPTS -->
+<script src="https://assets.austintexas.gov/financeonline/assets/global/scripts/app.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/global/scripts/datatable.js" type="text/javascript"></script>
+
+<!-- BEGIN PAGE LEVEL SCRIPTS -->
+<script src="https://assets.austintexas.gov/financeonline/assets/pages/scripts/dashboard.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/pages/scripts/ui-general.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/pages/scripts/ui-modals.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/pages/scripts/profile.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/pages/scripts/form-wizard.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/pages/scripts/form-input-mask.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/pages/scripts/form-validation.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/pages/scripts/portfolio-1.min.js" type="text/javascript"></script>
+<script src="/afo/assets/apps/scripts/filterTextBox.js" type="text/javascript"></script>
+
+<script src="https://assets.austintexas.gov/financeonline/assets/pages/scripts/components-bootstrap-select.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/pages/scripts/components-bootstrap-maxlength.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/pages/scripts/components-ion-sliders.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/apps/scripts/inbox.min.js" type="text/javascript"></script>
+
+<script src="https://assets.austintexas.gov/financeonline/assets/pages/scripts/components-editors.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/pages/scripts/login.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/pages/scripts/components-knob-dials.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/pages/scripts/components-date-time-pickers.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/pages/scripts/components-multi-select.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/pages/scripts/components-select2.min.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/pages/scripts/components-clipboard.js" type="text/javascript"></script>
+<script src="https://assets.austintexas.gov/financeonline/assets/pages/scripts/ui-toastr.js" type="text/javascript"></script>
+<script src="/afo/assets/apps/scripts/calendar.js" type="text/javascript"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plupload/2.3.6/plupload.full.min.js"></script>
+<script src="/afo/assets/apps/scripts/solicitations.js?var=450" type="text/javascript"></script>
+
+<script src="/afo/assets/apps/scripts/toggleTable.js" type="text/javascript"></script>
+
+<!-- BEGIN THEME LAYOUT SCRIPTS -->
+<script src="https://assets.austintexas.gov/financeonline/assets/layouts/layout3/scripts/layout.js" type="text/javascript"></script>
+
+
+<!-- CUSTOM AFO SCRIPTS -->
+<script>
+
+
+/* clipboard */
+var clipboard = new Clipboard('.bookmarkme');
+
+$(document).ready(function() {
+	$('.bookmarkme').click(function() {
+		// show when the button is clicked
+		toastr.success('Link has been copied to the clipboard.');
+	});
+});
+
+$(document).ready(function () {
+    // Initialize all popovers
+    $('.popovers').popover({
+        container: 'body', // Ensures popovers are appended to <body>
+        trigger: 'hover',  // Trigger on hover
+        placement: 'left'   // Adjust placement as needed
+    });
+});
+</script> <script>
+$(document).ready( function () {
+    $('#tbl_ABA').DataTable();
+});
+
+$(document).ready( function () {
+    $('#tbl_bill_profile').DataTable();
+});
+$(document).ready( function () {
+    $('#tbl_cms').DataTable();
+});
+$(document).ready( function () {
+    $('#tbl_notes').DataTable({
+    	"order": [[ 1, "desc" ]]
+    });
+});
+$(document).ready(function() {
+	$('#review_queue').dataTable({
+		"bLengthChange": false,
+		"bInfo": false,
+		"bJQueryUI": false,
+        "bPaginate": false,
+		"bFilter": true,
+		dom: 'Bfrtip',
+		buttons: ['excel'],
+		"oLanguage": {
+			"sSearch": "Quick Filter:"
+		}
+	});
+});
+</script> <script>
+ 	// Set up a number counter
+    
+		var a_num = 1;
+	
+
+    // Add occurrence - ENGLISH
+    $(document).ready(function() {
+        // Set up the click event listener for the add fields button
+        $("#add-fields").on("click", function() {
+            // Increment indicator
+			a_num++;
+
+			// Append new form fields to the form
+			var newFields = $(`
+                <div class="occurrence">
+                    <div class="form-group">
+                        <div class="col-md-offset-3 col-md-9">
+                            <div class="well">
+                                <input type='hidden' name='occ' value='` + a_num + `'>
+                                <div class='form-group'>
+                                    <label for='pay_period_begin` + a_num + `' class='control-label col-md-2'>Pay Period Begin</label>
+                                    <div class='col-md-2'>
+                                        <input type='date' 
+                                            name='pay_period_begin` + a_num + `' 
+                                            id='pay_period_begin` + a_num + `' 
+                                            class='form-control'>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <button class="btn btn-large remove-fields pull-right"><i class="fa fa-2x fa-trash font-red"></i></button>
+                                    </div>
+                                </div>
+                                <div class='form-group'>
+                                    <label for='pay_period_end` + a_num + `' class='control-label col-md-2'>Pay Period End</label>
+                                    <div class='col-md-2'>
+                                        <input type='date' 
+                                            name='pay_period_end` + a_num + `' 
+                                            id='pay_period_end` + a_num + `' 
+                                            class='form-control'>
+                                    </div>
+                                </div>
+                                <div class='form-group'>
+                                    <label for='pay_date` + a_num + `' class='control-label col-md-2'>Date Wages to be Paid</label>
+                                    <div class='col-md-2'>
+                                        <input type='date'
+                                            name='pay_date` + a_num + `'     
+                                            id='pay_date` + a_num + `' 
+                                            class='form-control'>
+                                    </div>
+                                </div>
+                                <div class='form-group'>
+                                    <label for='complaint_dscr` + a_num + `' class='control-label col-md-2'>Complaint</label>
+                                    <div class='col-md-8'>
+                                        <small>Please provide details about your claim. When were the wages earned? When were you to be paid?<br>
+                                            Please provide a brief description of the work performed and where it was performed. (Limit 4000 characters)</small>
+                                        <textarea 
+                                            name='complaint_dscr` + a_num + `' 
+                                            class='form-control' 
+                                            rows='6'></textarea>
+                                    </div>
+                                </div>
+                                <div class='form-group clearfix'>
+                                    <label for='wages_owed` + a_num + `' class='control-label col-md-2'>Total Wages Owed <span class='required'> * </span></label>
+                                    <div class='col-md-2'>
+                                        <input type='number' 
+                                            class='form-control' 
+                                            mask='number' 
+                                            name='wages_owed` + a_num + `' 
+                                            maxlength='20' 
+                                            placeholder='$'>
+                                    </div>
+                                </div>
+                                <div class='form-group'>
+                                    <label for='demand_payment` + a_num + `' class='control-label col-md-2'>Written Demand</label>
+                                    <div class='col-md-4'>
+                                        <small>Have you sent the employer a written demand for payment of wages?</small>
+                                        <select name='demand_payment` + a_num + `' class='form-control'>
+                                            <option value='0'>No</option>
+                                            <option value='1'>Yes</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+			`);
+			
+			$(".wt_occurrence").append(newFields);
+		});
+	});
+
+    // Add occurrence - SPANISH
+    $(document).ready(function() {
+        // Set up the click event listener for the add fields button
+        $("#add-fields-sp").on("click", function() {
+            // Increment indicator
+			a_num++;
+
+			// Append new form fields to the form
+			var newFields = $(`
+                <div class="occurrence">
+                    <div class="form-group">
+                        <div class="col-md-offset-3 col-md-9">
+                            <div class="well">
+                                <input type='hidden' name='occ' value='` + a_num + `'>
+                                <div class='form-group'>
+                                    <label for='pay_period_begin` + a_num + `' class='control-label col-md-2'>Comienza el per&iacute;odo de pago</label>
+                                    <div class='col-md-2'>
+                                        <input type='date' 
+                                            name='pay_period_begin` + a_num + `' 
+                                            id='pay_period_begin` + a_num + `' 
+                                            class='form-control'>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <button class="btn btn-large remove-fields pull-right"><i class="fa fa-2x fa-trash font-red"></i></button>
+                                    </div>
+                                </div>
+                                <div class='form-group'>
+                                    <label for='pay_period_end` + a_num + `' class='control-label col-md-2'>Fin del per&iacute;odo de pago</label>
+                                    <div class='col-md-2'>
+                                        <input type='date' 
+                                            name='pay_period_end` + a_num + `' 
+                                            id='pay_period_end` + a_num + `' 
+                                            class='form-control'>
+                                    </div>
+                                </div>
+                                <div class='form-group'>
+                                    <label for='pay_date` + a_num + `' class='control-label col-md-2'>Fecha en que se pagaron los salarios</label>
+                                    <div class='col-md-2'>
+                                        <input type='date'
+                                            name='pay_date` + a_num + `'     
+                                            id='pay_date` + a_num + `' 
+                                            class='form-control'>
+                                    </div>
+                                </div>
+                                <div class='form-group'>
+                                    <label for='complaint_dscr` + a_num + `' class='control-label col-md-2'>Queja</label>
+                                    <div class='col-md-8'>
+                                        <small>Descripci&oacute;n del trabajo que se está realizando y lugar donde se realiz&oacute; (L&iacute;mite de 4000 caracteres)</small>
+                                        <textarea 
+                                            name='complaint_dscr` + a_num + `' 
+                                            class='form-control' 
+                                            rows='6'></textarea>
+                                    </div>
+                                </div>
+                                <div class='form-group clearfix'>
+                                    <label for='wages_owed` + a_num + `' class='control-label col-md-2'>Monto en d&oacute;lares de salarios supuestamente no pagados <span class='required'> * </span></label>
+                                    <div class='col-md-2'>
+                                        <input type='number' 
+                                            class='form-control' 
+                                            mask='number' 
+                                            name='wages_owed` + a_num + `' 
+                                            maxlength='20' 
+                                            placeholder='$'>
+                                    </div>
+                                </div>
+                                <div class='form-group'>
+                                    <label for='demand_payment` + a_num + `' class='control-label col-md-2'>Demanda por escrito</label>
+                                    <div class='col-md-4'>
+                                        <small>Ha enviado al empleador una demanda por escrito para el pago de salarios?</small>
+                                        <select name='demand_payment` + a_num + `' class='form-control'>
+                                            <option value='0'>No</option>
+                                            <option value='1'>Si</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+			`);
+			
+			$(".wt_occurrence").append(newFields);
+		});
+	});
+
+    // Remove occurrence
+    $(document).on("click", ".remove-fields", function () {
+        $(this).closest(".occurrence").remove();
+    });
+
+    // Additional jsValidate Methods
+    $(function () {
+        // Method: alphname
+        $.validator.addMethod('alphname', function( value, element ) {
+            return this.optional( element ) || /^[a-zA-Z\s'-]*$/i.test( value );
+        }, "Letters, numbers, and underscores only please." );
+
+        // Method: phoneUS
+        $.validator.addMethod( "phoneUS", function( phone_number, element ) {
+            phone_number = phone_number.replace( /\s+/g, "" );
+            return this.optional( element ) || phone_number.length > 9 &&
+                phone_number.match( /^(\+?1-?)?(\([2-9]([02-9]\d|1[02-9])\)|[2-9]([02-9]\d|1[02-9]))-?[2-9]\d{2}-?\d{4}$/ );
+        }, "Please specify a valid US phone number." );
+
+        // Method: stateUS
+        $.validator.addMethod( "stateUS", function( value, element, options ) {
+            var isDefault = typeof options === "undefined",
+                caseSensitive = ( isDefault || typeof options.caseSensitive === "undefined" ) ? false : options.caseSensitive,
+                includeTerritories = ( isDefault || typeof options.includeTerritories === "undefined" ) ? false : options.includeTerritories,
+                includeMilitary = ( isDefault || typeof options.includeMilitary === "undefined" ) ? false : options.includeMilitary,
+                regex;
+
+            if ( !includeTerritories && !includeMilitary ) {
+                regex = "^(A[KLRZ]|C[AOT]|D[CE]|FL|GA|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[CDEHJMVY]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[AT]|W[AIVY])$";
+            } else if ( includeTerritories && includeMilitary ) {
+                regex = "^(A[AEKLPRSZ]|C[AOT]|D[CE]|FL|G[AU]|HI|I[ADLN]|K[SY]|LA|M[ADEINOPST]|N[CDEHJMVY]|O[HKR]|P[AR]|RI|S[CD]|T[NX]|UT|V[AIT]|W[AIVY])$";
+            } else if ( includeTerritories ) {
+                regex = "^(A[KLRSZ]|C[AOT]|D[CE]|FL|G[AU]|HI|I[ADLN]|K[SY]|LA|M[ADEINOPST]|N[CDEHJMVY]|O[HKR]|P[AR]|RI|S[CD]|T[NX]|UT|V[AIT]|W[AIVY])$";
+            } else {
+                regex = "^(A[AEKLPRZ]|C[AOT]|D[CE]|FL|GA|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[CDEHJMVY]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[AT]|W[AIVY])$";
+            }
+
+            regex = caseSensitive ? new RegExp( regex ) : new RegExp( regex, "i" );
+            return this.optional( element ) || regex.test( value );
+        }, "Please specify a valid state." );
+
+        // Method: zipcodeUS
+        $.validator.addMethod( "zipcodeUS", function( value, element ) {
+            return this.optional( element ) || /^\d{5}(-\d{4})?$/.test( value );
+        }, "The specified US ZIP Code is invalid." );
+
+        // Method: nowhitespace
+        $.validator.addMethod( "nowhitespace", function( value, element ) {
+            return this.optional( element ) || /^\S+$/i.test( value );
+        }, "No white space please." );
+
+        // Method: lettersonly
+        $.validator.addMethod( "lettersonly", function( value, element ) {
+            return this.optional( element ) || /^[a-z]+$/i.test( value );
+        }, "Letters only please." );
+
+        // Method: validDate
+        $.validator.addMethod('validDate', function (value, element) {
+            return this.optional(element) || /^(0?[1-9]|1[012])[ /](0?[1-9]|[12][0-9]|3[01])[ /][0-9]{4}$/.test(value);
+        }, 'Please provide a date in the mm/dd/yyyy format');
+    });
+
+    // Wage Theft Form Validation
+	$(document).ready(function(){
+        $("#wt_complaint").validate({
+            success: "valid",
+            ignore: '.ignore',
+			rules: {
+				firstname: {
+					required: true,
+					alphname: true,
+					minlength: 2,
+					maxlength: 45
+				},
+				lastname: {
+					required: true,
+					alphname: true,
+					minlength: 2,
+					maxlength: 45
+				},
+				middlename: {
+					alphname: true,
+                    minlength: 1,
+					maxlength: 45
+				},
+				address1: {
+					maxlength: 75
+				},
+				address2: {
+					maxlength: 75
+				},
+                city: {
+                    maxlength: 60
+                },
+                state: {
+                    maxlength: 2
+                },
+                zip: {
+                    zipcodeUS: true,
+                    number: true
+                },
+                phone: {
+                    phoneUS: true,
+                    required: true
+                },
+                phone_ext: {
+                    number: true,
+                    maxlength: 10,
+                },
+                email_ad: {
+                    email: true,
+                    required: true,
+                    nowhitespace: true,
+                    maxlength: 100
+                },
+                co_employer: {
+                    required: true,
+                    maxlength: 45
+                },
+                co_address1: {
+                    maxlength: 75
+                },
+                co_address2: {
+                    maxlength: 75
+                },
+                co_city: {
+                    maxlength: 60
+                },
+                co_state: {
+                    maxlength: 2
+                },
+                co_zip: {
+                    zipcodeUS: true,
+                    number: true
+                },
+                co_phone: {
+                    required: true,
+                    phoneUS: true
+                },
+                co_phone_ext: {
+                    number: true,
+                    maxlength: 10
+                },
+                co_email: {
+                    email: true,
+                    required: true,
+                    nowhitespace: true,
+                    maxlength: 100
+                },
+                complaint_dscr1: {
+                    maxlength: 4000
+                },
+                date: {
+                    required: true,
+                    format: 'mm/dd/yyyy'
+                },
+                wages_owed1: {
+                    required: true,
+                    number: true
+                },
+                wages_owed2: {
+                    required: true,
+                    number: true
+                },
+                wages_owed3: {
+                    required: true,
+                    number: true
+                },
+                wages_owed4: {
+                    required: true,
+                    number: true
+                },
+                wages_owed5: {
+                    required: true,
+                    number: true
+                },
+                wages_owed6: {
+                    required: true,
+                    number: true
+                },
+                wages_owed7: {
+                    required: true,
+                    number: true
+                },
+                wages_owed8: {
+                    required: true,
+                    number: true
+                },
+                wages_owed9: {
+                    required: true,
+                    number: true
+                },
+                wages_owed10: {
+                    required: true,
+                    number: true
+                },
+                "hiddenRecaptcha": {
+                    required: function() {
+                        if(grecaptcha.getResponse() == '') {
+                            return true;
+                        } else {
+                            return false;
+                        }
+                    }
+                }
+			},
+			messages: {
+				firstname: {
+					required: "Please enter a first name",
+					minlegth: "Your first name must be at least 2 characters",
+					maxlength: "Your first name must not be longer than 45 characters",
+                    alphname: "Letters, apostrophes, and dashes only please"
+				},
+                "hiddenRecaptcha": {
+                    required: 'Please verify that you are not a robot.'
+                }
+			},
+			highlight: function(element) { // hightlight error inputs
+				$(element).closest('.form-group').addClass('has-error'); // set error class to the control group
+			},
+			unhighlight: function(element) { // revert the change done by hightlight
+			    $(element).closest('.form-group').removeClass('has-error'); // set error class to the control group
+			},
+			success: function(label) {
+			    label.closest('.form-group').removeClass('has-error'); // set success class to the control group
+			},
+			errorElement: 'span', //default input error message container
+			errorClass: 'text-danger sbold',
+            submitHandler: function(form) {
+                // validate the form
+                if ($(this).valid()) {
+                    // submit the form
+                    $(this).submit();
+                } else {
+                    event.preventDefault();
+                }
+            }
+		});
+	});
+
+    // Wage Theft VCC & Status Update
+    $(document).ready(function() {
+        $("#wt_vend_confirm").validate({
+            rules: {
+                vcc: {
+                    minlength: 7,
+                    maxlength: 24
+                },
+                conf_date: {
+                    required: true
+                }
+            },
+            messages: {
+                minlength: 'Please enter a valid Vendor Customer Code'
+            },
+            highlight: function(element) { 
+				$(element).closest('.form-group').addClass('has-error');
+			},
+			unhighlight: function(element) {
+			    $(element).closest('.form-group').removeClass('has-error');
+			},
+			success: function(label) {
+			    label.closest('.form-group').removeClass('has-error');
+			},
+			errorElement: 'span',
+			errorClass: 'text-danger sbold',
+            submitHandler: function(form) {
+                // validate the form
+                if ($(this).valid()) {
+                    // submit the form
+                    $(this).submit();
+                }
+            }
+        })
+    });
+</script>
+
+<script src='https://www.google.com/recaptcha/api.js'></script>
+
+<script type="text/javascript">
+	function googleTranslateElementInit() {
+	  new google.translate.TranslateElement({pageLanguage: 'en'}, 'google_translate_element');
+	}
+</script>
+
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<style>
+	#vend_reg_start {overflow:hidden;}
+	#cust_reg_start {overflow:hidden;}
+</style>
+
+
+<script>
+	
+
+  $("#checkAll").click(function () {
+    $('input:checkbox').not(this).prop('checked', this.checked);
+  });
+ $("#nolobby-table-open").DataTable({
+   paging: false,
+   bFilter: false,
+   bInfo: false,
+   createdRow: function ( row, data, index ) {
+     $(row).addClass('terms')
+   },
+   fnRowCallback: function (nRow, aData, iDisplayIndex, iDisplayIndexFull) {
+     $('td', nRow).css('background-color', 'rgb(251,252,253)');
+   }
+ });
+ $("#nolobby-table-closed").DataTable({
+   paging: false,
+   bFilter: false,
+   bInfo: false,
+   createdRow: function ( row, data, index ) {
+     $(row).addClass('terms')
+   },
+   fnRowCallback: function (nRow, aData, iDisplayIndex, iDisplayIndexFull) {
+     $('td', nRow).css('background-color', 'rgb(251,252,253)');
+   }
+ });
+ $("#nolobby-table-closed-worep").DataTable({
+   paging: false,
+   bFilter: false,
+   bInfo: false,
+   createdRow: function ( row, data, index ) {
+     $(row).addClass('terms')
+   },
+   fnRowCallback: function (nRow, aData, iDisplayIndex, iDisplayIndexFull) {
+     $('td', nRow).css('background-color', 'rgb(251,252,253)');
+   }
+ });
+
+	$('#sdvbe_fl').click(function() {
+	  $('.sdvbe_eligible')[this.checked ? "show" : "hide"]();
+	});
+
+	
+
+	$(document).ready(function() {
+		$("#cust_cd").find('input').autocomplete("/afo/account_services/hotel/hotel_tax_auto_complete.cfm",{minChars: 3,scroll: true,selectFirst: false});
+	});
+
+	
+	$('#minvend').click(function(){
+		if($('#minvend').text() == '-'){
+			$('#minvend').text("+");
+			$('#vend_reg_start').hide(200);
+			Cookies.set('minvend', '1', {expires: 365, path: ''});
+		} else {
+			$('#minvend').text("-");
+			$('#vend_reg_start').show(200);
+			Cookies.set('minvend', '0', {expires: 365, path: ''});
+		}
+		});
+	if (document.cookie.indexOf("minvend=") >= 0) {
+		if(Cookies.get('minvend') == '1'){
+			$('#minvend').text("-");
+			$('#minvend').click();
+		} else {
+			$('#minvend').text("+");
+			$('#minvend').click();
+		}
+	} else {
+		Cookies.set('minvend', '0', {expires: 365, path: ''});
+		$('#minvend').text("+");
+		$('#minvend').click();
+	}
+
+	
+	$('#mincust').click(function(){
+		if($('#mincust').text() == '-'){
+			$('#mincust').text("+");
+			$('#cust_reg_start').hide(200);
+			Cookies.set('mincust', '1', {expires: 365, path: ''});
+		} else {
+			$('#mincust').text("-");
+			$('#cust_reg_start').show(200);
+			Cookies.set('mincust', '0', {expires: 365, path: ''});
+		}
+		});
+	if (document.cookie.indexOf("mincust=") >= 0) {
+		if(Cookies.get('mincust') == '1'){
+			$('#mincust').text("-");
+			$('#mincust').click();
+		} else {
+			$('#mincust').text("+");
+			$('#mincust').click();
+		}
+	} else {
+		Cookies.set('mincust', '0', {expires: 365, path: ''});
+		$('#mincust').text("+");
+		$('#mincust').click();
+	}
+</script>
+
+
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z7ZEG0JW11"></script>
+	<script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+
+	gtag('config', 'G-Z7ZEG0JW11');
+	</script>
+
+<script type="text/javascript" src="/_Incapsula_Resource?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=1&cb=777090704" async></script></body>
+</html>

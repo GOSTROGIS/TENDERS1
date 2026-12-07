@@ -28,6 +28,7 @@ from nbon import fetch_nbon  # noqa: E402
 from usa_forestry_tribal import FETCHERS as USA_FETCHERS  # noqa: E402
 from usa_state_portals2 import FETCHERS as USA2_FETCHERS  # noqa: E402
 from usa_state_portals1 import FETCHERS as USA1_FETCHERS  # noqa: E402
+from usa_cities_dot import FETCHERS as USA4_FETCHERS  # noqa: E402
 
 UA = {"User-Agent": "SlipCurve/1.0 (TENDERS1 local refresh)"}
 
@@ -70,7 +71,7 @@ def main() -> int:
 
     # USA cluster-3 (tribal + forestry): each fetcher is independent; a
     # failed read is reported and that source is absent from this build.
-    for source, fetch in sorted({**USA_FETCHERS, **USA2_FETCHERS, **USA1_FETCHERS}.items()):
+    for source, fetch in sorted({**USA_FETCHERS, **USA2_FETCHERS, **USA1_FETCHERS, **USA4_FETCHERS}.items()):
         try:
             rows, note = fetch()
             (inputs / f"{source}.json").write_text(json.dumps(

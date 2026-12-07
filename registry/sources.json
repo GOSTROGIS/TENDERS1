@@ -17782,8 +17782,8 @@
    "region": "",
    "url": "https://www.civcastusa.com/",
    "access": "headlines public; free registration for documents",
-   "status": "gated-lite: listings pattern queued; no registration without Gabriel",
-   "ingest": "see status",
+   "status": "gated — login-gated (free registration) + Angular SPA shell only (4,910 bytes; sitemap has no bid URLs), measured 2026-12-06. Gabriel-decision class (account route).",
+   "ingest": "not ingested (login-gated)",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   },
@@ -17798,8 +17798,8 @@
    "region": "",
    "url": "https://www.nyc.gov/site/cityrecord/",
    "access": "public",
-   "status": "censused-not-built",
-   "ingest": "see status",
+   "status": "live reader, API-flaky — pipeline/nyc_crol.py via usa_cities_dot.fetch_nyc_crol (rows carry source \"nyc-crol\"); probe read 195 open solicitations from NYC Open Data dg92-zbpx on 2026-12-06, but Socrata intermittently 503s the bounded read (retries built in; a failed read leaves the source absent from that build, reported in the refresh log)",
+   "ingest": "TENDERS1 local pipeline",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   },
@@ -17814,8 +17814,8 @@
    "region": "",
    "url": "https://www.rampla.org/",
    "access": "public; NAICS; also on LA open data (likely Socrata feed)",
-   "status": "censused-not-built",
-   "ingest": "see status",
+   "status": "live — pipeline/la_ramp.py via usa_cities_dot.fetch_la_ramp (rows carry source \"la-ramp\"); 215 rows in the official Socrata feed hf3r-utnq, verified 2026-12-06",
+   "ingest": "TENDERS1 local pipeline",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   },
@@ -17830,8 +17830,8 @@
    "region": "",
    "url": "https://www.chicago.gov/city/en/depts/dps.html",
    "access": "public solicitation table",
-   "status": "censused-not-built",
-   "ingest": "see status",
+   "status": "live — pipeline/chicago.py via usa_cities_dot.fetch_chicago (rows carry source \"chicago\"); 94 rows (70 CITY ACTIVE + 24 CTA OPEN), verified 2026-12-06",
+   "ingest": "TENDERS1 local pipeline",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   },
@@ -17846,8 +17846,8 @@
    "region": "",
    "url": "https://www.beaconbid.com/",
    "access": "public view",
-   "status": "censused-not-built; small new family (Beacon Bid)",
-   "ingest": "see status",
+   "status": "blocked — JS SPA: www root is a 1.7 KB shell, houston.beaconbid.com returns an empty reply to fetchers, app bundle 403s (measured 2026-12-06); robots allows all but /api/planholder/document. Browser-lane / API-discovery queue. Beacon numbers (e.g. INF-2026-0464) are the dedupe key if built.",
+   "ingest": "not ingested (SPA/bot wall)",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   },
@@ -17862,8 +17862,8 @@
    "region": "",
    "url": "https://www.austintexas.gov/",
    "access": "public list",
-   "status": "censused-not-built",
-   "ingest": "see status",
+   "status": "live — pipeline/austin.py via usa_cities_dot.fetch_austin (rows carry source \"austin\"); 22 rows on the UNFILTERED AFO page (the ccat=110 filtered page holds only 2), verified 2026-12-06",
+   "ingest": "TENDERS1 local pipeline",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   },
@@ -17910,8 +17910,8 @@
    "region": "",
    "url": "https://www.miamidade.gov/",
    "access": "public list+detail with commodity codes",
-   "status": "censused-not-built",
-   "ingest": "see status",
+   "status": "blocked — Cloudflare \"Just a moment...\" 403 to plain fetch; legacy www8 list empty-replies; rows are JS-loaded (measured 2026-12-06). Browser-lane queue.",
+   "ingest": "not ingested (Cloudflare)",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   },
@@ -17926,8 +17926,8 @@
    "region": "",
    "url": "https://www.atlantaga.gov/",
    "access": "public abstracts; heavy GA GPR overlap (dedupe)",
-   "status": "censused-not-built",
-   "ingest": "see status",
+   "status": "covered elsewhere — the city Oracle ADF abstracts portal is a loopback shell, but the City of Atlanta is a GA GPR buyer (verified live in the GPR feed, buyer 66062) so Atlanta solicitations already flow via ga-gpr; no separate reader. Dedupe on solicitation # if the portal is ever built.",
+   "ingest": "via ga-gpr",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   },
@@ -18056,6 +18056,40 @@
    "access": "per-agency free registration for documents; no master account",
    "status": "GATED — decision required (per-agency registrations); not built",
    "ingest": "see status",
+   "codesCarried": [],
+   "jobTypes": "all (unfiltered ingest; tagged by classifier)"
+  },
+  {
+   "id": "phl-hub",
+   "family": "new-census-2026-12-06",
+   "familyName": "Philadelphia Contracts Hub (CARTO)",
+   "tenant": "",
+   "buyer": "City of Philadelphia",
+   "country": "US",
+   "provinceState": "PA",
+   "region": "",
+   "url": "https://contracts.phila.gov/",
+   "access": "public CARTO SQL API",
+   "status": "live — pipeline/phl_hub.py via usa_cities_dot.fetch_phl_hub (rows carry source \"phl-hub\"); 106 rows = the hub's own \"106 available\", verified 2026-12-06. Canonical over the BuySpeed PHLContracts list (its 25 page-1 rows are all inside the 106).",
+   "ingest": "TENDERS1 local pipeline",
+   "codesCarried": [
+    "NIGP"
+   ],
+   "jobTypes": "all (unfiltered ingest; tagged by classifier)"
+  },
+  {
+   "id": "txdot-facilities",
+   "family": "new-census-2026-12-06",
+   "familyName": "TxDOT facilities lettings (DOT lettings pattern)",
+   "tenant": "",
+   "buyer": "Texas Department of Transportation",
+   "country": "US",
+   "provinceState": "TX",
+   "region": "",
+   "url": "https://www.txdot.gov/business/suppliers-vendors/facilities-projects-letting.html",
+   "access": "public",
+   "status": "live — pipeline/txdot_facilities.py via usa_cities_dot.fetch_txdot_facilities (rows carry source \"txdot-facilities\"); 86 letting rows at probe, 0 still open (rolling list). The Bidx platform itself is account/fee-based; per-DOT pages are the read.",
+   "ingest": "TENDERS1 local pipeline",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   }
