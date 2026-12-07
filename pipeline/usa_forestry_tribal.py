@@ -44,18 +44,30 @@ def _get(url: str, timeout: int = 120) -> str:
         return resp.read().decode("utf-8-sig", errors="replace")
 
 
-def fetch_cherokee(max_pages: int = 20) -> tuple[list[dict], str]:
-    rows, seen = [], set()
+def fetch_cherokee(max_pages: int = 60) -> tuple[list[dict], str]:
+    """The list is the full archive (thousands of rows, newest first);
+    still-open solicitations cluster in the early pages. Page until 3
+    consecutive pages hold no Active row that is still open (or dateless),
+    capped at max_pages — measured 2026-12-06: pages >= 30 all close in
+    mid-2026 or earlier, pages 100+ in 2025."""
+    import datetime as dt
+    today = dt.date.today().isoformat()
+    rows, seen, stale_pages, page = [], set(), 0, 0
     for page in range(1, max_pages + 1):
         batch = parse_cherokee(_get(CHEROKEE_LIST.format(page=page)))
         fresh = [r for r in batch if r["id"] not in seen]
         if not fresh:
             break
-        for r in fresh:
-            seen.add(r["id"])
-            if "[Status: Active]" in (r.get("description") or ""):
-                rows.append(r)
-    return rows, f"{len(rows)} Active rows over {page} page(s)"
+        seen.update(r["id"] for r in fresh)
+        active = [r for r in fresh if "[Status: Active]" in (r.get("description") or "")]
+        rows += active
+        if any((not r.get("closes")) or r["closes"] >= today for r in active):
+            stale_pages = 0
+        else:
+            stale_pages += 1
+            if stale_pages >= 3:
+                break
+    return rows, f"{len(rows)} Active rows over {page} page(s) (archive scan stopped after {stale_pages} stale page(s))"
 
 
 def fetch_navajo() -> tuple[list[dict], str]:
