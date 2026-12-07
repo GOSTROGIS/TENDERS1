@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-07T07:58:31+00:00",
- "total": 5052,
+ "generated": "2026-12-07T09:40:00+00:00",
+ "total": 5309,
  "sources": [
   {
    "id": "austin-afo",
@@ -147,6 +147,12 @@
    "carried": false
   },
   {
+   "id": "nc-evp",
+   "fetchedAt": "2026-12-07T07:55:00Z",
+   "count": 260,
+   "carried": false
+  },
+  {
    "id": "ns-portal",
    "fetchedAt": "2026-12-07T05:44:00Z",
    "count": 157,
@@ -167,7 +173,7 @@
   {
    "id": "or-oregonbuys",
    "fetchedAt": "2026-12-07T07:47:00Z",
-   "count": 157,
+   "count": 154,
    "carried": false
   },
   {
@@ -208,16 +214,16 @@
   }
  ],
  "jobTypeCounts": {
-  "other": 2720,
-  "construction": 1375,
-  "consulting": 474,
-  "subcontractor-trades": 417,
-  "gis-data": 257,
-  "business-management": 241,
-  "web-development": 202,
-  "forestry": 196,
-  "construction-management": 149,
-  "marketing": 79
+  "other": 2861,
+  "construction": 1457,
+  "consulting": 494,
+  "subcontractor-trades": 440,
+  "gis-data": 264,
+  "business-management": 248,
+  "web-development": 205,
+  "forestry": 197,
+  "construction-management": 153,
+  "marketing": 85
  },
  "parts": [
   {
@@ -228,15 +234,15 @@
   },
   {
    "path": "parts/part-002.json",
-   "bytes": 3328984,
-   "sha256": "8d920c305b602a8409f033d96cb7665f6ab2a16cff2ac35e16735cf4db1b17dc",
-   "count": 3247
+   "bytes": 3330870,
+   "sha256": "f663b1edb544d70e8a2ff72c3ec9e725b537e24e39ca07d434825d98f8eff13f",
+   "count": 3280
   },
   {
    "path": "parts/part-003.json",
-   "bytes": 181495,
-   "sha256": "de4fc96eac1b7ec87b0a4d45016d60a5800670588e9c6ad09f6a5c6e61e1f071",
-   "count": 155
+   "bytes": 456777,
+   "sha256": "54d24ea2730a424a37da9603d9750cf6c3a8b0142a9e87e79be314b5ad83bb80",
+   "count": 379
   }
  ]
 }
