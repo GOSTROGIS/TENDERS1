@@ -34,9 +34,19 @@ UA = {"User-Agent": "SlipCurve/1.0 (TENDERS1 local refresh)"}
 
 
 def _get(url: str, timeout: int = 180) -> str:
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8-sig", errors="replace")
+    # One retry on transport-level failures: a truncated read
+    # (http.client.IncompleteRead from the BMMB host) crashed the
+    # 2026-12-06 refresh #7 run before any other source was fetched.
+    import http.client
+    last = None
+    for _attempt in range(2):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read().decode("utf-8-sig", errors="replace")
+        except (http.client.IncompleteRead, ConnectionError, TimeoutError) as e:
+            last = e
+    raise last
 
 
 def main() -> int:
