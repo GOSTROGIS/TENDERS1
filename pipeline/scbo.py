@@ -77,7 +77,7 @@ def _closes(raw: str) -> str:
 
 def parse_scbo_category(text: str, category: str = "", edition_url: str = SCBO_INDEX) -> list[dict]:
     tenders = []
-    seen = set()
+    seen = {}
     # One ad = the run of <div class="adata"> blocks starting at a block that
     # carries "Project Name:" up to (not incl.) the next such block.
     blocks = re.findall(r"<div class=\"adata\">.*?(?=<div class=\"adata\">|\Z)", text or "", re.S)
@@ -97,23 +97,45 @@ def parse_scbo_category(text: str, category: str = "", edition_url: str = SCBO_I
         reference = f.get("Project Number", "")
         if not title:
             continue
-        # Ads whose Project Number is literally "n/a" (5 of 25 in the
-        # 2026-12-06 Architectural/Engineering edition) share that string;
-        # dedupe on the title for them or they collapse into one row.
+        # Identity is (number, title, closing): ads whose Project Number
+        # is literally "n/a" (17 in the 2026-12-06 Construction edition)
+        # share that string, and distinct projects can share a number
+        # ("2027-13" x2, different titles) — either alone collapses real
+        # ads. True re-publications of one solicitation (same number,
+        # title and closing, newer publish date) collapse to the newest.
         usable_ref = reference if reference and reference.lower() != "n/a" else ""
-        key = usable_ref or title
+        key = (usable_ref, title, f.get("Bid/Submittal Date & Time", ""))
+        published = _date(f.get("Ad Publish Date", ""))
         if key in seen:
+            prev = tenders[seen[key]]
+            if published > (prev.get("published") or ""):
+                tenders[seen[key]] = _scbo_row(f, title, reference, usable_ref, category, edition_url)
             continue
-        seen.add(key)
-        contact = {}
-        if f.get("Agency Project Coordinator"):
-            contact["name"] = f["Agency Project Coordinator"]
-        if f.get("Email"):
-            contact["email"] = f["Email"]
-        if f.get("Telephone"):
-            contact["phone"] = f["Telephone"]
-        tenders.append({
-            "id": "scbo:" + (usable_ref or re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")),
+        seen[key] = len(tenders)
+        tenders.append(_scbo_row(f, title, reference, usable_ref, category, edition_url))
+    return tenders
+
+
+def scbo_ad_count(text: str) -> int:
+    """Ads in a category page (chunks carrying a Project Name) — the
+    number the index's per-category count reports. parse_scbo_category
+    may return fewer rows: re-publications of one solicitation collapse
+    to the newest version."""
+    blocks = re.findall(r"<div class=\"adata\">.*?(?=<div class=\"adata\">|\Z)", text or "", re.S)
+    return sum(1 for b in blocks if "Project Name:" in b)
+
+
+def _scbo_row(f: dict, title: str, reference: str, usable_ref: str, category: str, edition_url: str) -> dict:
+    contact = {}
+    if f.get("Agency Project Coordinator"):
+        contact["name"] = f["Agency Project Coordinator"]
+    if f.get("Email"):
+        contact["email"] = f["Email"]
+    if f.get("Telephone"):
+        contact["phone"] = f["Telephone"]
+    slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:48]
+    return {
+            "id": "scbo:" + ((usable_ref + "-") if usable_ref else "") + slug,
             "source": "scbo",
             "country": "US",
             "title": title,
@@ -137,5 +159,4 @@ def parse_scbo_category(text: str, category: str = "", edition_url: str = SCBO_I
             "documents": [f["Document Source"]] if f.get("Document Source") else [],
             "description": f.get("Description", "")[:2400],
             "mentions": [],
-        })
-    return tenders
+        }

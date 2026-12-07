@@ -34,7 +34,7 @@ import urllib.request
 
 from ctsource import parse_ctsource, ctsource_reported_total
 from dcocp import parse_dcocp_search
-from scbo import SCBO_INDEX, parse_scbo_category, parse_scbo_index
+from scbo import SCBO_INDEX, parse_scbo_category, parse_scbo_index, scbo_ad_count
 
 UA = {"User-Agent": "SlipCurve/1.0 (TENDERS1 local refresh)"}
 CT_SEARCH = ("https://webprocure.proactiscloud.com/wp-full-text-search/search/sols"
@@ -56,13 +56,17 @@ def fetch_scbo(crawl_delay: int = 10) -> tuple[list[dict], str]:
     for i, cat in enumerate(index):
         if i:
             time.sleep(crawl_delay)  # robots.txt Crawl-delay: 10
-        batch = parse_scbo_category(_get(cat["url"]), category=cat["category"], edition_url=cat["url"])
-        checks.append(f"{cat['category']} {len(batch)}/{cat['reported']}")
-        if len(batch) != cat["reported"]:
-            raise ValueError(f"SCBO {cat['category']}: parsed {len(batch)} != index-reported {cat['reported']}")
+        page = _get(cat["url"])
+        ads = scbo_ad_count(page)
+        if ads != cat["reported"]:
+            raise ValueError(f"SCBO {cat['category']}: page carries {ads} ads != index-reported {cat['reported']}")
+        batch = parse_scbo_category(page, category=cat["category"], edition_url=cat["url"])
+        # Rows may be fewer than ads: re-publications of one solicitation
+        # (same number+title+closing) collapse to the newest version.
+        checks.append(f"{cat['category']} {len(batch)} rows/{ads} ads")
         rows += batch
     total_reported = sum(c["reported"] for c in index)
-    return rows, f"{len(rows)} ads, index-reported {total_reported} ({'; '.join(checks)})"
+    return rows, f"{len(rows)} rows from {total_reported} index-reported ads ({'; '.join(checks)})"
 
 
 def fetch_ctsource() -> tuple[list[dict], str]:
