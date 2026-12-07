@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-07T09:43:45+00:00",
- "total": 5811,
+ "generated": "2026-12-07T09:45:27+00:00",
+ "total": 5835,
  "sources": [
   {
    "id": "austin-afo",
@@ -117,6 +117,12 @@
    "carried": false
   },
   {
+   "id": "houston-beaconbid",
+   "fetchedAt": "2026-12-07T09:40:00Z",
+   "count": 24,
+   "carried": false
+  },
+  {
    "id": "la-ramp",
    "fetchedAt": "2026-12-07T05:59:51+00:00",
    "count": 215,
@@ -220,8 +226,8 @@
   }
  ],
  "jobTypeCounts": {
-  "other": 3307,
-  "construction": 1482,
+  "other": 3329,
+  "construction": 1484,
   "consulting": 503,
   "subcontractor-trades": 452,
   "gis-data": 266,
@@ -240,15 +246,15 @@
   },
   {
    "path": "parts/part-002.json",
-   "bytes": 3330870,
-   "sha256": "f663b1edb544d70e8a2ff72c3ec9e725b537e24e39ca07d434825d98f8eff13f",
-   "count": 3280
+   "bytes": 3331097,
+   "sha256": "1c4663944d327188a27bf9d2d9835c6c0287d5d0d483fced1e11076cee9eaf6c",
+   "count": 3283
   },
   {
    "path": "parts/part-003.json",
-   "bytes": 788958,
-   "sha256": "6ae6a3edc51ed7abe05ae665af27dec51e1186dfcb0dc72631a34ba3566eed74",
-   "count": 881
+   "bytes": 813631,
+   "sha256": "451bd0c6e90c77bcc6f5deae8e6a6940c0d0070ad187c06fa34a8522c25c1142",
+   "count": 902
   }
  ]
 }
