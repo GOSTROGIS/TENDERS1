@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import sys
 import urllib.request
 from pathlib import Path
@@ -107,6 +108,28 @@ def main() -> int:
     index = build(inputs, work / "repo-data")
     print(f"TOTAL {index['total']} rows in {len(index['parts'])} parts")
     print("jobTypes:", index["jobTypeCounts"])
+
+    # Every republication regenerates SlipCurve's fallback snapshot
+    # from THIS build output (pipeline/fallback_snapshot.py), so the
+    # board's fallback can never again freeze behind the funnel list.
+    # Failure-isolated like the geo stage: a fallback failure is
+    # reported loudly here and the republication itself still stands —
+    # the funnel list above is already built and valid. Set
+    # TENDERS1_SKIP_FALLBACK=1 to skip (e.g. an offline rebuild).
+    if os.environ.get("TENDERS1_SKIP_FALLBACK"):
+        print("fallback snapshot: skipped (TENDERS1_SKIP_FALLBACK set)")
+    else:
+        try:
+            from fallback_snapshot import regenerate
+            result = regenerate(work / "repo-data")
+            print(f"fallback snapshot: regenerated from this build "
+                  f"({result['rows']} rows, placed={result['placed']}, "
+                  f"polygons={result['polygons']}), SLIPCURVE commit "
+                  f"{result['commit']}")
+        except Exception as exc:  # noqa: BLE001 - reported, never fatal
+            print(f"fallback snapshot: FAILED ({type(exc).__name__}: {exc}); "
+                  "the republication stands, the previous fallback stays "
+                  "published — rerun pipeline/fallback_snapshot.py")
     return 0
 
 
