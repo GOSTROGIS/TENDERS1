@@ -17414,7 +17414,7 @@
    "region": "",
    "url": "https://procurement-portal.novascotia.ca/tenders",
    "access": "public; JS-rendered",
-   "status": "browser-lane queued: server fetch returns shell only; XHR/API discovery needed",
+   "status": "browser-lane required — re-probed 2026-12-06: list page returns a 2,918-byte JS shell (no rows); env.js exposes BASE_API_URL https://procurement-portal.novascotia.ca/procurementui but direct API probes were WAF-rejected (\"Request Rejected\", support IDs 1940417652601236763 / 1940417652609061544). Needs a live-browser session to capture the real XHR; not server-fetchable.",
    "ingest": "see status",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
@@ -17430,7 +17430,7 @@
    "region": "",
    "url": "http://www.princeedwardisland.ca/tenders",
    "access": "public list; JS app + bot check on server fetch (verified 2026-12-06: Radware shell)",
-   "status": "browser-lane queued; province states provincial tenders also on CanadaBuys",
+   "status": "browser-lane required — re-probed 2026-12-06: server fetch returns a Radware bot-check page (\"Verifying your browser before proceeding...\", Incident ID a505d36c-cbnf-4273-b908-2922c3bed32c). Province states provincial tenders also on CanadaBuys (already in the list), so the browser lane adds PEI-only/other-org rows + forest tenders.",
    "ingest": "see status",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
