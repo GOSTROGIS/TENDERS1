@@ -1,0 +1,96 @@
+# -*- coding: utf-8 -*-
+"""Fetch glue for the USA cluster-3 readers (tribal + forestry sources).
+
+Each fetcher returns (rows, note) with rows in the standard tender shape,
+UNFILTERED except where the source itself marks a row closed/completed or
+its date has passed — those are not open opportunities on any reading
+(build_list.py's still-open rule drops past dates again at build time).
+Probed 2026-12-06 (see registry/census-usa-new.md and the cluster-3
+evidence in ~/workspace/tenders-expansion/usa-build/cluster3/EVIDENCE.md):
+
+  cherokee  cherokeebids.org — pages of 10, Status column; Active only.
+  navajo    nnooc.org RFP list — 26 bid numbers; due dates live in the
+            PDFs, so closes stays empty ('n/a' at list level).
+  wa-dnr    WA DNR upcoming timber auctions — Dec/Jan tables.
+  mn-dnr    MN DNR timber sales calendar — Completed events dropped;
+            In Development + Final are upcoming sales.
+  usfs      USFS forest timber-sales pages — Chippewa NF is the wired
+            representative; the ~155-forest enumeration is queued.
+  odf       OR ODF prospectus list — rolling FY list, mostly past at
+            probe; still-open rows only.
+Parked, NOT fetched here (recorded in the registry): QuestCDN and
+Ion Wave (robots.txt Disallow: / on the listing paths — link-only),
+Public Purchase open-bid lists (login-gated on every agency probed —
+its public directory is a census of agencies, not tender rows).
+"""
+from __future__ import annotations
+
+import urllib.request
+
+from cherokee import LIST_URL as CHEROKEE_LIST, parse_cherokee
+from mn_dnr import LIST_URL as MN_LIST, parse_mn_dnr
+from navajo import LIST_URL as NAVAJO_LIST, parse_navajo
+from odf import LIST_URL as ODF_LIST, parse_odf
+from usfs import parse_usfs
+from wa_dnr import LIST_URL as WA_LIST, parse_wa_dnr
+
+UA = {"User-Agent": "SlipCurve/1.0 (TENDERS1 local refresh)"}
+USFS_PAGES = ["https://www.fs.usda.gov/r09/chippewa/forest-products/timber-sales"]
+
+
+def _get(url: str, timeout: int = 120) -> str:
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8-sig", errors="replace")
+
+
+def fetch_cherokee(max_pages: int = 20) -> tuple[list[dict], str]:
+    rows, seen = [], set()
+    for page in range(1, max_pages + 1):
+        batch = parse_cherokee(_get(CHEROKEE_LIST.format(page=page)))
+        fresh = [r for r in batch if r["id"] not in seen]
+        if not fresh:
+            break
+        for r in fresh:
+            seen.add(r["id"])
+            if "[Status: Active]" in (r.get("description") or ""):
+                rows.append(r)
+    return rows, f"{len(rows)} Active rows over {page} page(s)"
+
+
+def fetch_navajo() -> tuple[list[dict], str]:
+    rows = parse_navajo(_get(NAVAJO_LIST))
+    return rows, f"{len(rows)} bid notices (due dates inside the PDFs)"
+
+
+def fetch_wa_dnr() -> tuple[list[dict], str]:
+    rows = parse_wa_dnr(_get(WA_LIST))
+    return rows, f"{len(rows)} sale rows on the upcoming-auctions page"
+
+
+def fetch_mn_dnr() -> tuple[list[dict], str]:
+    all_rows = parse_mn_dnr(_get(MN_LIST))
+    rows = [r for r in all_rows if "status: Completed" not in (r.get("description") or "")]
+    return rows, f"{len(rows)} upcoming of {len(all_rows)} calendar events (Completed dropped)"
+
+
+def fetch_usfs() -> tuple[list[dict], str]:
+    rows = []
+    for url in USFS_PAGES:
+        rows += parse_usfs(_get(url), url)
+    return rows, f"{len(rows)} sale rows across {len(USFS_PAGES)} forest page(s) (past openings drop at build)"
+
+
+def fetch_odf() -> tuple[list[dict], str]:
+    rows = parse_odf(_get(ODF_LIST))
+    return rows, f"{len(rows)} prospectus rows (past openings drop at build)"
+
+
+FETCHERS = {
+    "cherokee": fetch_cherokee,
+    "navajo": fetch_navajo,
+    "wa-dnr": fetch_wa_dnr,
+    "mn-dnr": fetch_mn_dnr,
+    "usfs": fetch_usfs,
+    "odf": fetch_odf,
+}

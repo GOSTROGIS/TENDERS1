@@ -25,6 +25,7 @@ from bmmb import BMMB_LIST, parse_bmmb  # noqa: E402
 from build_list import build  # noqa: E402
 from canadabuys import CANADABUYS_CSV, parse_canadabuys_all  # noqa: E402
 from nbon import fetch_nbon  # noqa: E402
+from usa_forestry_tribal import FETCHERS as USA_FETCHERS  # noqa: E402
 
 UA = {"User-Agent": "SlipCurve/1.0 (TENDERS1 local refresh)"}
 
@@ -64,6 +65,17 @@ def main() -> int:
               f"capped={nbon_info['capped']})")
     except Exception as exc:  # noqa: BLE001 - reported, source absent, build continues
         print(f"nbon: FAILED ({exc}); source absent from this build")
+
+    # USA cluster-3 (tribal + forestry): each fetcher is independent; a
+    # failed read is reported and that source is absent from this build.
+    for source, fetch in sorted(USA_FETCHERS.items()):
+        try:
+            rows, note = fetch()
+            (inputs / f"{source}.json").write_text(json.dumps(
+                {"source": source, "fetchedAt": now, "rows": rows}, ensure_ascii=False), encoding="utf-8")
+            print(f"{source}: {len(rows)} rows ({note})")
+        except Exception as exc:  # noqa: BLE001 - reported, source absent, build continues
+            print(f"{source}: FAILED ({exc}); source absent from this build")
 
     legacy_path = work / "legacy-snapshot.json"
     if legacy_path.exists():
