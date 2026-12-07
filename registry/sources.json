@@ -17572,10 +17572,10 @@
    "country": "US",
    "provinceState": "VA",
    "region": "",
-   "url": "https://eva.virginia.gov/",
+   "url": "https://mvendor.cgieva.com/Vendor/public/AllOpportunities.jsp",
    "access": "public",
-   "status": "blocked — AWS WAF challenge from this VM at integration time (HTTP 202, header x-amzn-waf-action: challenge, empty body; measured 2026-12-06, hours after the probe read numFound=507 successfully). Parser + fetcher integrated and fixture-tested (pipeline/va_eva.py, usa_state_portals1.fetch_va_eva), harvest NOT wired; browser lane is the route. BROWSER-LANE QUEUED 2026-12-06 (parent runs live-browser passes after the NS lane; do not retry server-fetch loops).",
-   "ingest": "browser-lane queued (parent)",
+   "status": "live — LIVE FETCHER in the TENDERS1 pipeline (pipeline/va_eva.py parser + usa_state_portals1.fetch_va_eva, wired 2026-12-07, TENDERS1 cfb1efd; rows carry source \"va-eva\"). WAF NOTE: an AWS WAF challenge blocked this VM at integration time (HTTP 202, x-amzn-waf-action: challenge, measured 2026-12-06, hours after the probe read numFound=507), but it did NOT recur on 2026-12-07 — the parent's browser pass verified 506/506 in-session and the endpoint then answered a plain curl and the pipeline fetcher from this VM, so no browser store was needed; the fetcher shipped live (if the challenge recurs, refresh reports the failure and the source is absent from that build — never carried, never guessed). Harvest = ONE rows=600 Solr request (q=status:Open) with the stable sort 'closedate asc,id asc' — paging on closedate alone silently drops rows whose closing timestamps tie (measured in the browser pass) — and the parsed count is verified against numFound on every run (506 at republication #13). The query string is built literally: the urlencode form is answered with a 5-byte empty body (measured 3/3 vs 3/3). The Solr response carries no per-row detail URL at the harvested field list, so rows link to the public list (the PEI pattern). Timestamps stay UTC exactly as Solr returns them. First live build published 502 of 506: 4 rows the source still marks Open carry closing dates already past (2026-06-30, 2026-08-01, 2026-08-31, 2026-12-07T09:00Z) and shed under the board's standing still-open rule.",
+   "ingest": "TENDERS1 pipeline (live fetcher)",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   },

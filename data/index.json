@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-07T09:40:00+00:00",
- "total": 5309,
+ "generated": "2026-12-07T09:43:45+00:00",
+ "total": 5811,
  "sources": [
   {
    "id": "austin-afo",
@@ -207,6 +207,12 @@
    "carried": false
   },
   {
+   "id": "va-eva",
+   "fetchedAt": "2026-12-07T09:43:13Z",
+   "count": 502,
+   "carried": false
+  },
+  {
    "id": "wa-dnr",
    "fetchedAt": "2026-12-07T05:59:51+00:00",
    "count": 23,
@@ -214,16 +220,16 @@
   }
  ],
  "jobTypeCounts": {
-  "other": 2861,
-  "construction": 1457,
-  "consulting": 494,
-  "subcontractor-trades": 440,
-  "gis-data": 264,
-  "business-management": 248,
-  "web-development": 205,
-  "forestry": 197,
-  "construction-management": 153,
-  "marketing": 85
+  "other": 3307,
+  "construction": 1482,
+  "consulting": 503,
+  "subcontractor-trades": 452,
+  "gis-data": 266,
+  "business-management": 251,
+  "web-development": 206,
+  "forestry": 199,
+  "construction-management": 154,
+  "marketing": 89
  },
  "parts": [
   {
@@ -240,9 +246,9 @@
   },
   {
    "path": "parts/part-003.json",
-   "bytes": 456777,
-   "sha256": "54d24ea2730a424a37da9603d9750cf6c3a8b0142a9e87e79be314b5ad83bb80",
-   "count": 379
+   "bytes": 788958,
+   "sha256": "6ae6a3edc51ed7abe05ae665af27dec51e1186dfcb0dc72631a34ba3566eed74",
+   "count": 881
   }
  ]
 }
