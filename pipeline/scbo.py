@@ -83,10 +83,14 @@ def parse_scbo_category(text: str, category: str = "", edition_url: str = SCBO_I
     blocks = re.findall(r"<div class=\"adata\">.*?(?=<div class=\"adata\">|\Z)", text or "", re.S)
     chunks, current = [], None
     for block in blocks:
-        # Two ad formats ride the same pages: the classic format starts
+        # Three ad formats ride the same pages: the classic format starts
         # at "Project Name:", the newer one at "Ad Title:" (the whole
-        # Consultant/Professional edition, measured 2026-12-06).
-        if "Project Name:" in block or "Ad Title:" in block:
+        # Consultant/Professional edition), and the Sole Source /
+        # Emergency notices at their "Notice Of ... By:" label (all
+        # measured 2026-12-06).
+        if ("Project Name:" in block or "Ad Title:" in block
+                or "Notice Of Intent To Sole Source By:" in block
+                or "Notice Of Emergency Procurement By:" in block):
             if current:
                 chunks.append(current)
             current = block
@@ -98,6 +102,9 @@ def parse_scbo_category(text: str, category: str = "", edition_url: str = SCBO_I
         f = _fields(chunk)
         if "Ad Title" in f:
             tenders.append(_scbo_row_b(f, chunk, category, edition_url))
+            continue
+        if "Notice Of Intent To Sole Source By" in f or "Notice Of Emergency Procurement By" in f:
+            tenders.append(_scbo_row_c(f, chunk, category, edition_url))
             continue
         title = f.get("Project Name", "")
         reference = f.get("Project Number", "")
@@ -128,7 +135,57 @@ def scbo_ad_count(text: str) -> int:
     parse_scbo_category may return fewer rows in the classic format:
     re-publications of one solicitation collapse to the newest version."""
     blocks = re.findall(r"<div class=\"adata\">.*?(?=<div class=\"adata\">|\Z)", text or "", re.S)
-    return sum(1 for b in blocks if "Project Name:" in b or "Ad Title:" in b)
+    return sum(1 for b in blocks if "Project Name:" in b or "Ad Title:" in b
+               or "Notice Of Intent To Sole Source By:" in b
+               or "Notice Of Emergency Procurement By:" in b)
+
+
+def _scbo_row_c(f: dict, chunk: str, category: str, edition_url: str) -> dict:
+    """The Sole Source / Emergency notice format: the agency named in the
+    Notice-Of label is the buyer; the vendor, contract amount and publish
+    date are fields; the rest of the chunk is the notice body. There is
+    no closing date and no solicitation number — never guessed."""
+    emergency = "Notice Of Emergency Procurement By" in f
+    buyer = f.get("Notice Of Emergency Procurement By" if emergency
+                  else "Notice Of Intent To Sole Source By", "")
+    vendor = f.get("Vendor Name", "")
+    kind = "Emergency Procurement" if emergency else "Notice of Intent to Sole Source"
+    title = f"{kind} — {vendor}" if vendor else kind
+    contact = {}
+    if f.get("Agency Procurement Manager"):
+        contact["name"] = f["Agency Procurement Manager"]
+    if f.get("Email"):
+        contact["email"] = f["Email"]
+    if f.get("Telephone"):
+        contact["phone"] = f["Telephone"]
+    slug = re.sub(r"[^a-z0-9]+", "-", (title + " " + buyer).lower()).strip("-")[:64]
+    amount = f.get("Contract Amount", "")
+    return {
+        "id": "scbo:notice-" + slug,
+        "source": "scbo",
+        "country": "US",
+        "title": title,
+        "reference": "",
+        "solicitation": "",
+        "buyer": buyer,
+        "buyerRegion": "South Carolina",
+        "regions": ["South Carolina"],
+        "stateCode": "SC",
+        "noticeType": category,
+        "method": "Sole Source" if not emergency else "Emergency",
+        "selection": "",
+        "tradeAgreements": [],
+        "opportunityRegions": ["South Carolina"],
+        "commodities": [category] if category else [],
+        "published": _date(f.get("Notice Publish Date", "")),
+        "closes": "",
+        "estimatedValue": ("USD " + amount) if amount else "n/a",
+        "contact": contact,
+        "url": edition_url,
+        "documents": [],
+        "description": _text(chunk)[:2400],
+        "mentions": [],
+    }
 
 
 def _scbo_row_b(f: dict, chunk: str, category: str, edition_url: str) -> dict:
