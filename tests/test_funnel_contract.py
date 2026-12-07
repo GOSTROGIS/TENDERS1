@@ -100,8 +100,12 @@ class IndexAndParts(unittest.TestCase):
                 by_source[row["source"]] = by_source.get(row["source"], 0) + 1
                 for tag in row["jobTypes"]:
                     by_type[tag] = by_type.get(tag, 0) + 1
+        # Zero-count sources are truthful index entries (a source whose
+        # fetched rows all closed before the build — e.g. odf/usfs in
+        # Dec 2026) and by definition contribute no rows; every source
+        # claiming rows must match the rows exactly.
         self.assertEqual(by_source,
-                         {s["id"]: s["count"] for s in index["sources"]})
+                         {s["id"]: s["count"] for s in index["sources"] if s["count"]})
         self.assertEqual(by_type, index["jobTypeCounts"])
 
 
@@ -188,7 +192,7 @@ T.loadTenders1(fetchText, legacy).then(out=>{
                          + str(result.get("error")))
         self.assertEqual(result["total"], index["total"])
         self.assertEqual(result["counts"],
-                         {s["id"]: s["count"] for s in index["sources"]})
+                         {s["id"]: s["count"] for s in index["sources"] if s["count"]})
         self.assertEqual(result["funnel"], "tenders1")
 
 
