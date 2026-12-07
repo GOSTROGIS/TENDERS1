@@ -17574,8 +17574,8 @@
    "region": "",
    "url": "https://eva.virginia.gov/",
    "access": "public",
-   "status": "blocked — AWS WAF challenge from this VM at integration time (HTTP 202, header x-amzn-waf-action: challenge, empty body; measured 2026-12-06, hours after the probe read numFound=507 successfully). Parser + fetcher integrated and fixture-tested (pipeline/va_eva.py, usa_state_portals1.fetch_va_eva), harvest NOT wired; browser lane is the route.",
-   "ingest": "not ingested (WAF challenge)",
+   "status": "blocked — AWS WAF challenge from this VM at integration time (HTTP 202, header x-amzn-waf-action: challenge, empty body; measured 2026-12-06, hours after the probe read numFound=507 successfully). Parser + fetcher integrated and fixture-tested (pipeline/va_eva.py, usa_state_portals1.fetch_va_eva), harvest NOT wired; browser lane is the route. BROWSER-LANE QUEUED 2026-12-06 (parent runs live-browser passes after the NS lane; do not retry server-fetch loops).",
+   "ingest": "browser-lane queued (parent)",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   },
@@ -17622,8 +17622,8 @@
    "region": "",
    "url": "https://oregonbuys.gov/",
    "access": "public",
-   "status": "blocked-partial — page 1 public (25 of the portal-reported 157 open bids), pages 2-7 need a JSF/PrimeFaces ViewState postback not reproduced by plain fetch (measured 2026-12-06; same class as COMMBUYS). Parser integrated + fixture-tested (pipeline/or_oregonbuys.py), harvest NOT wired rather than publishing 25 of 157 as complete. Browser lane is the likely route.",
-   "ingest": "not ingested (pagination blocked)",
+   "status": "blocked-partial — page 1 public (25 of the portal-reported 157 open bids), pages 2-7 need a JSF/PrimeFaces ViewState postback not reproduced by plain fetch (measured 2026-12-06; same class as COMMBUYS). Parser integrated + fixture-tested (pipeline/or_oregonbuys.py), harvest NOT wired rather than publishing 25 of 157 as complete. Browser lane is the likely route. BROWSER-LANE QUEUED 2026-12-06 (parent runs live-browser passes after the NS lane; do not retry server-fetch loops).",
+   "ingest": "browser-lane queued (parent)",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   },
@@ -17638,8 +17638,8 @@
    "region": "",
    "url": "https://evp.nc.gov/",
    "access": "public",
-   "status": "blocked (technical) — Power Pages grid endpoint returned 404 (GET) / 500-empty (POST with session + antiforgery token) to plain fetch, 2026-12-06; row shape never returned, no reader. Decoded view config recorded in usa-build/state1/nc_evp_PROBE.md (entity evp_solicitation, view GUID, detail path) — one live-browser capture of the real grid request unblocks it. Browser-lane queue.",
-   "ingest": "not ingested (grid endpoint)",
+   "status": "blocked (technical) — Power Pages grid endpoint returned 404 (GET) / 500-empty (POST with session + antiforgery token) to plain fetch, 2026-12-06; row shape never returned, no reader. Decoded view config recorded in usa-build/state1/nc_evp_PROBE.md (entity evp_solicitation, view GUID, detail path) — one live-browser capture of the real grid request unblocks it. Browser-lane queue. BROWSER-LANE QUEUED 2026-12-06 (parent runs live-browser passes after the NS lane; do not retry server-fetch loops).",
+   "ingest": "browser-lane queued (parent)",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   },
@@ -17670,8 +17670,8 @@
    "region": "",
    "url": "https://www.commbuys.com/",
    "access": "public browse; UNSPSC",
-   "status": "blocked-partial — list page public (845 open bids reported by the portal, 25 on page 1) but the PrimeFaces pagination postback answers HTTP 403 from this VM (measured 2026-12-06) and the page has no export control; parser integrated + fixture-tested (pipeline/commbuys.py), harvest NOT wired — publishing 25 of 845 as if complete would misrepresent the source. Browser lane is the likely route.",
-   "ingest": "not ingested (pagination blocked)",
+   "status": "blocked-partial — list page public (845 open bids reported by the portal, 25 on page 1) but the PrimeFaces pagination postback answers HTTP 403 from this VM (measured 2026-12-06) and the page has no export control; parser integrated + fixture-tested (pipeline/commbuys.py), harvest NOT wired — publishing 25 of 845 as if complete would misrepresent the source. Browser lane is the likely route. BROWSER-LANE QUEUED 2026-12-06 (parent runs live-browser passes after the NS lane; do not retry server-fetch loops).",
+   "ingest": "browser-lane queued (parent)",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   },
@@ -17734,8 +17734,8 @@
    "region": "",
    "url": "https://www.bidnetdirect.com/",
    "access": "public lists/abstracts; some solicitation numbers masked",
-   "status": "PROBED 2026-12-06, build gated on a Gabriel decision: robots.txt allows the listing paths for generic crawlers (Crawl-delay: 5; pagination must use /pageN path form) BUT site-wide Disallow: / for named AI crawlers incl. ClaudeBot — harvesting identity is Gabriel's call before any build. Public surface locks buyer + solicitation # behind registration, so the census dedupe key is not computable from group lists; dedupe design (K1-K5, native-wins, AGGREGATE tab never ingested, BUYER-tab only for uncovered states, per-buyer pages preferred) recorded in ~/workspace/tenders-expansion/usa-build/bidnet/EVIDENCE.md. Sample of 188 rows: 0 overlap with the published list (a coverage artefact — CO/MI/TX have almost no native coverage yet). Build-LAST stands.",
-   "ingest": "not ingested (probe complete; identity decision pending)",
+   "status": "PARKED — verdict applied 2026-12-06: probe complete, build does NOT proceed. robots.txt allows the listing paths for generic crawlers (Crawl-delay: 5; /pageN path pagination only) BUT site-wide Disallow: / for named AI crawlers incl. ClaudeBot — the harvester-identity question is Gabriel's explicit decision, and no build happens under a disguised identity. If Gabriel approves an identity, the build spec is recorded in ~/workspace/tenders-expansion/usa-build/bidnet/EVIDENCE.md §6: dedupe keys K1-K5 (native source wins; BidNet row suppressed with provenance, never deleted), AGGREGATE tab never ingested (duplicates SAM.gov federal rows and BidNet's own BUYER tab), BUYER tab only for states with no native coverage, per-buyer pages preferred (buyer + solicitation # are LOCKED on BidNet's public group lists, so the census dedupe key is not computable there). Probe sample: 188 rows, 0 overlap with the published list (coverage artefact).",
+   "ingest": "parked (probe complete; Gabriel identity decision pending)",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   },
@@ -17974,7 +17974,7 @@
    "region": "",
    "url": "https://www.fs.usda.gov/",
    "access": "public",
-   "status": "live (representative forest) — pipeline/usfs.py via usa_forestry_tribal.fetch_usfs (rows carry source \"usfs\"); Chippewa NF wired, ~155-forest enumeration queued; probed 2026-12-06: 20 rows, all openings past at probe",
+   "status": "live, ENUMERATED — pipeline/usfs_forests.py + pipeline/usfs_forests.json via usa_forestry_tribal.fetch_usfs (rows carry source \"usfs\"); the ~155-forest census resolved to 109 fs.usda.gov web units, ALL answering 200 at the timber-sales URL on 2026-12-06: 108 pattern-A (the Chippewa Drupal view; 283 dated rows at probe, 66 still open across 33 forests; 32 units render the verified empty view), 1 pattern-C (San Juan NF, no bid dates, recorded not parsed). Fetcher paces reads and retries fs.usda.gov's intermittent 403 throttling. The central USFS Tableau dashboard is JS-only, not built.",
    "ingest": "TENDERS1 local pipeline",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"

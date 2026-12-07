@@ -14,8 +14,10 @@ evidence in ~/workspace/tenders-expansion/usa-build/cluster3/EVIDENCE.md):
   wa-dnr    WA DNR upcoming timber auctions — Dec/Jan tables.
   mn-dnr    MN DNR timber sales calendar — Completed events dropped;
             In Development + Final are upcoming sales.
-  usfs      USFS forest timber-sales pages — Chippewa NF is the wired
-            representative; the ~155-forest enumeration is queued.
+  usfs      USFS forest timber-sales pages — the 2026-12-06 enumeration
+            found ONE Drupal view pattern across 109 web units (108
+            pattern-A forests wired via usfs_forests.py + config;
+            San Juan NF is pattern C, no bid dates, not parsed).
   odf       OR ODF prospectus list — rolling FY list, mostly past at
             probe; still-open rows only.
 Parked, NOT fetched here (recorded in the registry): QuestCDN and
@@ -31,11 +33,10 @@ from cherokee import LIST_URL as CHEROKEE_LIST, parse_cherokee
 from mn_dnr import LIST_URL as MN_LIST, parse_mn_dnr
 from navajo import LIST_URL as NAVAJO_LIST, parse_navajo
 from odf import LIST_URL as ODF_LIST, parse_odf
-from usfs import parse_usfs
+from usfs_forests import load_config as _usfs_config, parse_usfs_forest
 from wa_dnr import LIST_URL as WA_LIST, parse_wa_dnr
 
 UA = {"User-Agent": "SlipCurve/1.0 (TENDERS1 local refresh)"}
-USFS_PAGES = ["https://www.fs.usda.gov/r09/chippewa/forest-products/timber-sales"]
 
 
 def _get(url: str, timeout: int = 120) -> str:
@@ -87,10 +88,41 @@ def fetch_mn_dnr() -> tuple[list[dict], str]:
 
 
 def fetch_usfs() -> tuple[list[dict], str]:
-    rows = []
-    for url in USFS_PAGES:
-        rows += parse_usfs(_get(url), url)
-    return rows, f"{len(rows)} sale rows across {len(USFS_PAGES)} forest page(s) (past openings drop at build)"
+    """All pattern-A forests from usfs_forests.json (108 units verified
+    2026-12-06; the enumeration probe found ONE Drupal view pattern, not
+    ~155 bespoke tables). fs.usda.gov intermittently 403-throttles —
+    pace the reads and retry a 403 twice before counting a forest as
+    failed for this run; a failed forest is reported, not fatal, unless
+    every forest fails."""
+    import time
+    import urllib.error
+    forests = [f for f in _usfs_config() if f.get("pattern") == "A"]
+    rows, failed = [], []
+    for forest in forests:
+        html = None
+        for attempt in range(3):
+            try:
+                html = _get(forest["url"], timeout=60)
+                break
+            except urllib.error.HTTPError as e:
+                if e.code == 403 and attempt < 2:
+                    time.sleep(15)
+                    continue
+                failed.append(forest["slug"])
+                break
+            except Exception:
+                failed.append(forest["slug"])
+                break
+        if html:
+            rows += parse_usfs_forest(html, forest)
+        time.sleep(0.5)
+    if forests and len(failed) == len(forests):
+        raise RuntimeError("every USFS forest read failed")
+    note = (f"{len(rows)} dated sale rows across {len(forests) - len(failed)}/{len(forests)} "
+            f"pattern-A forests (past openings drop at build)")
+    if failed:
+        note += f"; failed this run: {', '.join(failed[:8])}" + ("…" if len(failed) > 8 else "")
+    return rows, note
 
 
 def fetch_odf() -> tuple[list[dict], str]:
