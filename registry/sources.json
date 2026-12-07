@@ -17734,8 +17734,8 @@
    "region": "",
    "url": "https://www.bidnetdirect.com/",
    "access": "public lists/abstracts; some solicitation numbers masked",
-   "status": "censused; build LAST among families with dedup rule (buyer+title+closing; home portal canonical)",
-   "ingest": "see status",
+   "status": "PROBED 2026-12-06, build gated on a Gabriel decision: robots.txt allows the listing paths for generic crawlers (Crawl-delay: 5; pagination must use /pageN path form) BUT site-wide Disallow: / for named AI crawlers incl. ClaudeBot — harvesting identity is Gabriel's call before any build. Public surface locks buyer + solicitation # behind registration, so the census dedupe key is not computable from group lists; dedupe design (K1-K5, native-wins, AGGREGATE tab never ingested, BUYER-tab only for uncovered states, per-buyer pages preferred) recorded in ~/workspace/tenders-expansion/usa-build/bidnet/EVIDENCE.md. Sample of 188 rows: 0 overlap with the published list (a coverage artefact — CO/MI/TX have almost no native coverage yet). Build-LAST stands.",
+   "ingest": "not ingested (probe complete; identity decision pending)",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   },
@@ -17788,7 +17788,7 @@
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   },
   {
-   "id": "nyc-cityrecord",
+   "id": "nyc-crol",
    "family": "new-census-2026-12-06",
    "familyName": "NYC City Record / PASSPort public portal",
    "tenant": "",
@@ -17820,7 +17820,7 @@
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   },
   {
-   "id": "chicago-eprocurement",
+   "id": "chicago",
    "family": "new-census-2026-12-06",
    "familyName": "City of Chicago eProcurement",
    "tenant": "",

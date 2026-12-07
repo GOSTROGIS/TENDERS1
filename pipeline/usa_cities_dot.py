@@ -117,6 +117,6 @@ FETCHERS = {
     "nyc-crol": fetch_nyc_crol,
     "phl-hub": fetch_phl_hub,
     "chicago": fetch_chicago,
-    "austin": fetch_austin,
+    "austin-afo": fetch_austin,
     "txdot-facilities": fetch_txdot_facilities,
 }
