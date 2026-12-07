@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-07T06:21:31+00:00",
- "total": 4871,
+ "generated": "2026-12-07T07:54:04+00:00",
+ "total": 5027,
  "sources": [
   {
    "id": "austin-afo",
@@ -159,6 +159,12 @@
    "carried": false
   },
   {
+   "id": "or-oregonbuys",
+   "fetchedAt": "2026-12-07T07:47:00Z",
+   "count": 157,
+   "carried": false
+  },
+  {
    "id": "pei-tenders",
    "fetchedAt": "2026-12-07T05:44:00Z",
    "count": 30,
@@ -173,7 +179,7 @@
   {
    "id": "scbo",
    "fetchedAt": "2026-12-07T05:15:42+00:00",
-   "count": 450,
+   "count": 449,
    "carried": false
   },
   {
@@ -196,16 +202,16 @@
   }
  ],
  "jobTypeCounts": {
-  "other": 2589,
-  "construction": 1346,
-  "consulting": 470,
-  "subcontractor-trades": 414,
-  "gis-data": 253,
-  "business-management": 234,
+  "other": 2720,
+  "construction": 1350,
+  "consulting": 474,
+  "subcontractor-trades": 417,
+  "gis-data": 257,
+  "business-management": 241,
   "web-development": 202,
-  "forestry": 193,
-  "construction-management": 147,
-  "marketing": 78
+  "forestry": 196,
+  "construction-management": 149,
+  "marketing": 79
  },
  "parts": [
   {
@@ -216,9 +222,15 @@
   },
   {
    "path": "parts/part-002.json",
-   "bytes": 3309489,
-   "sha256": "b2f81d47ce35b804d02f1535f057e8e75ba08c6c7c9264ce44fea67bf3991b07",
-   "count": 3221
+   "bytes": 3331437,
+   "sha256": "73a9c13c7f3623112da16f87ac0907a3cb786c69c71583c021c72c2be2cef63b",
+   "count": 3231
+  },
+  {
+   "path": "parts/part-003.json",
+   "bytes": 144453,
+   "sha256": "ff8cb1ffe8c16e2b8b428af797b748018d91049f22c49a665ac6213b35da5a10",
+   "count": 146
   }
  ]
 }

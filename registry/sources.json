@@ -17622,8 +17622,8 @@
    "region": "",
    "url": "https://oregonbuys.gov/",
    "access": "public",
-   "status": "blocked-partial — page 1 public (25 of the portal-reported 157 open bids), pages 2-7 need a JSF/PrimeFaces ViewState postback not reproduced by plain fetch (measured 2026-12-06; same class as COMMBUYS). Parser integrated + fixture-tested (pipeline/or_oregonbuys.py), harvest NOT wired rather than publishing 25 of 157 as complete. Browser lane is the likely route. BROWSER-LANE QUEUED 2026-12-06 (parent runs live-browser passes after the NS lane; do not retry server-fetch loops).",
-   "ingest": "browser-lane queued (parent)",
+   "status": "live via BROWSER EXTRACTION — PrimeFaces pagination postbacks fail from this VM (measured 2026-12-06; same class as COMMBUYS), so the server-side parser (pipeline/or_oregonbuys.py, fixture-tested) stays parked and NOT wired rather than publishing 25 of 157 as complete. The parent's live-browser pass extracted 157/157 open bids (the portal's own displayed total) on 2026-12-07, stored as the extraction input inputs/or-oregonbuys.json (rows carry source \"or-oregonbuys\"; converter: ~/workspace/tenders-expansion/browser-lane/convert_oregonbuys.py), consumed by build_list on every build; refresh.py never overwrites it. All 157 published in republication #10 (0 shed — every Bid Opening Date was still ahead at build). The public list shows no published date (it is the detail page's Available Date), so published is blank for all rows except S-P26801-00018566, verified on its detail page (2026-12-04). Closes is the portal's Bid Opening Date, naive local time as listed, no timezone guessed. Re-extraction is a browser pass.",
+   "ingest": "TENDERS1 pipeline (browser-extraction store)",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   },
