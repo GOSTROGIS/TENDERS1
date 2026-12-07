@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bmmb import BMMB_LIST, parse_bmmb  # noqa: E402
 from build_list import build  # noqa: E402
 from canadabuys import CANADABUYS_CSV, parse_canadabuys_all  # noqa: E402
+from nbon import fetch_nbon  # noqa: E402
 
 UA = {"User-Agent": "SlipCurve/1.0 (TENDERS1 local refresh)"}
 
@@ -49,6 +50,20 @@ def main() -> int:
     (inputs / "bmmb.json").write_text(json.dumps(
         {"source": "bmmb", "fetchedAt": now, "rows": bmmb_rows}, ensure_ascii=False), encoding="utf-8")
     print(f"bmmb: {len(bmmb_rows)} timber sales")
+
+    # NBON reads only from this VM (its production failure was a
+    # GitHub-runner fetch failure; measured working locally 2026-12-06,
+    # 96 rows against the portal answer's own 96). A failed read is
+    # reported and the source is absent from this build — never carried,
+    # never guessed — and the checkpoint records it.
+    try:
+        nbon_rows, nbon_info = fetch_nbon()
+        (inputs / "nbon.json").write_text(json.dumps(
+            {"source": "nbon", "fetchedAt": now, "rows": nbon_rows}, ensure_ascii=False), encoding="utf-8")
+        print(f"nbon: {len(nbon_rows)} open rows (portal answer carried {nbon_info['listed']}; "
+              f"capped={nbon_info['capped']})")
+    except Exception as exc:  # noqa: BLE001 - reported, source absent, build continues
+        print(f"nbon: FAILED ({exc}); source absent from this build")
 
     legacy_path = work / "legacy-snapshot.json"
     if legacy_path.exists():

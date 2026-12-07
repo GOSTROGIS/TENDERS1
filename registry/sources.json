@@ -8519,8 +8519,8 @@
    "region": "",
    "url": "https://nbon.gnb.ca/",
    "access": "public",
-   "status": "live but 0 rows in production snapshot (GitHub-runner fetch fails; local-VM fetch is the fix route)",
-   "ingest": "TENDERS1 local pipeline / SlipCurve relay",
+   "status": "live — local fetcher in pipeline (pipeline/nbon.py, three-step anonymous browse read from this VM; 96 rows verified against the portal answer 2026-12-06)",
+   "ingest": "TENDERS1 local pipeline (pipeline/nbon.py via pipeline/refresh.py)",
    "codesCarried": [],
    "jobTypes": "all (unfiltered ingest; tagged by classifier)"
   },
