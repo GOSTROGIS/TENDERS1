@@ -9,6 +9,16 @@ Open) — no account, no session data beyond cookies set by the list page.
 robots.txt: eva.virginia.gov/robots.txt is a 404 page (no rules);
 mvendor.cgieva.com/robots.txt returned HTTP 202 with an empty body
 (no rules). UNFILTERED: every doc the source itself marks status=Open.
+
+Update 2026-12-07: the AWS WAF challenge this VM hit at integration
+time (2026-12-06) did not recur — the parent's browser pass verified
+506/506 in-session and the endpoint then answered curl and the
+pipeline fetcher from this VM. The harvest is wired as a live fetcher
+(usa_state_portals1.fetch_va_eva): ONE rows=600 request with the
+stable sort "closedate asc,id asc" and a field list of
+shortdesc,id,agencyname,pubdate,closedate,status — with those fields
+the docs carry no per-row detail URL, so rows link to the public list
+(the PEI pattern). Timestamps stay UTC exactly as Solr returns them.
 """
 from __future__ import annotations
 

@@ -6,12 +6,17 @@ EVIDENCE.md):
 
   va-eva    Virginia eVA/VBO — public Solr proxy (solrconnect.jsp);
             q=status:Open is the source's own status field, numFound is
-            the portal's own open total (507 at probe). start/rows paging.
-            NOT wired at integration: the host now answers this VM with
-            an AWS WAF challenge (HTTP 202, x-amzn-waf-action: challenge,
-            empty body — measured 2026-12-06, hours after the successful
-            probe). Parser + fetcher integrated and fixture-tested;
-            harvest parked as WAF-blocked, browser lane is the route.
+            the portal's own open total (507 at the 2026-12-06 probe, 506
+            on 2026-12-07). LIVE FETCHER since 2026-12-07: the AWS WAF
+            challenge measured 2026-12-06 (HTTP 202, x-amzn-waf-action:
+            challenge) did not recur — the parent's browser pass read
+            506/506 in-session and a plain curl + this fetcher answered
+            from this VM. The harvest is a SINGLE rows=600 request with
+            the stable sort "closedate asc,id asc": the browser pass
+            found start/rows paging on closedate alone silently drops
+            rows (identical closing timestamps reshuffle between
+            pages). The fetcher verifies its parsed count against
+            numFound on every run and raises on mismatch.
   ga-gpr    Georgia Procurement Registry — DataTables server-side POST
             to /gpr/eventSearch with eventStatus=OPEN; recordsTotal is
             the portal's own count (491 at probe). The endpoint is slow
@@ -56,23 +61,34 @@ def _get(url: str, timeout: int = 120) -> str:
         return resp.read().decode("utf-8-sig", errors="replace")
 
 
-def fetch_va_eva(page_size: int = 100) -> tuple[list[dict], str]:
-    rows, start, total = [], 0, None
-    while total is None or len(rows) < total:
-        q = urllib.parse.urlencode({"q": "status:Open", "wt": "json",
-                                    "rows": page_size, "start": start,
-                                    "sort": "closedate asc"})
-        text = _get(EVA_SOLR + "?" + q)
-        if total is None:
+def fetch_va_eva() -> tuple[list[dict], str]:
+    # Single-request harvest (see header): rows=600 covers numFound in
+    # one response; the stable sort is REQUIRED — paging on closedate
+    # alone silently drops rows. A browser UA is presented (the GPR
+    # precedent in this module; the endpoint answered curl with a
+    # browser UA from this VM on 2026-12-07). One retry on any failure;
+    # the count check against numFound runs on the accepted response.
+    # The query string is built LITERALLY, not with urlencode: measured
+    # 2026-12-07, the urlencode form (commas %2C, spaces +) is answered
+    # with a 5-byte newline-only body (3/3), while this literal form
+    # returns the full JSON (3/3). Do not "fix" it back to urlencode.
+    url = (EVA_SOLR + "?q=status:Open&wt=json&rows=600"
+           "&sort=closedate%20asc,id%20asc"
+           "&fl=shortdesc,id,agencyname,pubdate,closedate,status")
+    last = None
+    for _attempt in range(2):
+        try:
+            req = urllib.request.Request(url, headers=GPR_UA)
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                text = resp.read().decode("utf-8-sig", errors="replace")
             total = int(json.loads(text)["response"]["numFound"])
-        batch = parse_eva(text)
-        if not batch and len(rows) < total:
-            raise ValueError(f"VA eVA: page at start={start} parsed empty before numFound {total}")
-        rows += batch
-        start += page_size
-    if len(rows) != total:
-        raise ValueError(f"VA eVA: parsed {len(rows)} != numFound {total}")
-    return rows, f"{len(rows)} rows, Solr numFound {total}"
+            rows = parse_eva(text)
+            if len(rows) != total:
+                raise ValueError(f"VA eVA: parsed {len(rows)} != numFound {total}")
+            return rows, f"{len(rows)} rows, Solr numFound {total}"
+        except Exception as exc:  # noqa: BLE001 - one retry, then reported
+            last = exc
+    raise last
 
 
 _GPR_COLUMNS = ["electronicBid", "esourceNumber", "title", "agencyName",
@@ -134,6 +150,6 @@ def fetch_ga_gpr(page_size: int = 100) -> tuple[list[dict], str]:
 
 
 FETCHERS = {
-    # "va-eva": fetch_va_eva,  # parked: AWS WAF challenge from this VM (see header)
+    "va-eva": fetch_va_eva,  # live since 2026-12-07 (WAF did not recur; see header)
     "ga-gpr": fetch_ga_gpr,
 }
