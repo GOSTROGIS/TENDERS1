@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-07T07:54:04+00:00",
- "total": 5027,
+ "generated": "2026-12-07T07:58:31+00:00",
+ "total": 5052,
  "sources": [
   {
    "id": "austin-afo",
@@ -123,6 +123,12 @@
    "carried": false
   },
   {
+   "id": "miamidade",
+   "fetchedAt": "2026-12-07T07:53:00Z",
+   "count": 25,
+   "carried": false
+  },
+  {
    "id": "mn-dnr",
    "fetchedAt": "2026-12-07T05:59:51+00:00",
    "count": 59,
@@ -203,7 +209,7 @@
  ],
  "jobTypeCounts": {
   "other": 2720,
-  "construction": 1350,
+  "construction": 1375,
   "consulting": 474,
   "subcontractor-trades": 417,
   "gis-data": 257,
@@ -222,15 +228,15 @@
   },
   {
    "path": "parts/part-002.json",
-   "bytes": 3331437,
-   "sha256": "73a9c13c7f3623112da16f87ac0907a3cb786c69c71583c021c72c2be2cef63b",
-   "count": 3231
+   "bytes": 3328984,
+   "sha256": "8d920c305b602a8409f033d96cb7665f6ab2a16cff2ac35e16735cf4db1b17dc",
+   "count": 3247
   },
   {
    "path": "parts/part-003.json",
-   "bytes": 144453,
-   "sha256": "ff8cb1ffe8c16e2b8b428af797b748018d91049f22c49a665ac6213b35da5a10",
-   "count": 146
+   "bytes": 181495,
+   "sha256": "de4fc96eac1b7ec87b0a4d45016d60a5800670588e9c6ad09f6a5c6e61e1f071",
+   "count": 155
   }
  ]
 }
