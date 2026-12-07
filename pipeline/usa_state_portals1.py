@@ -7,6 +7,11 @@ EVIDENCE.md):
   va-eva    Virginia eVA/VBO — public Solr proxy (solrconnect.jsp);
             q=status:Open is the source's own status field, numFound is
             the portal's own open total (507 at probe). start/rows paging.
+            NOT wired at integration: the host now answers this VM with
+            an AWS WAF challenge (HTTP 202, x-amzn-waf-action: challenge,
+            empty body — measured 2026-12-06, hours after the successful
+            probe). Parser + fetcher integrated and fixture-tested;
+            harvest parked as WAF-blocked, browser lane is the route.
   ga-gpr    Georgia Procurement Registry — DataTables server-side POST
             to /gpr/eventSearch with eventStatus=OPEN; recordsTotal is
             the portal's own count (491 at probe). The endpoint is slow
@@ -129,6 +134,6 @@ def fetch_ga_gpr(page_size: int = 100) -> tuple[list[dict], str]:
 
 
 FETCHERS = {
-    "va-eva": fetch_va_eva,
+    # "va-eva": fetch_va_eva,  # parked: AWS WAF challenge from this VM (see header)
     "ga-gpr": fetch_ga_gpr,
 }
