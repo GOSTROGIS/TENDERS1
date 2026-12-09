@@ -36,6 +36,7 @@ import time
 import urllib.parse
 import urllib.request
 
+from _common import fetch_text
 from austin import LIST_URL as AUSTIN_LIST, parse_austin
 from chicago import LIST_URL as CHICAGO_LIST, parse_chicago
 from la_ramp import FEED_URL as LA_FEED, parse_la_ramp
@@ -48,9 +49,8 @@ NYC_FEED = "https://data.cityofnewyork.us/resource/dg92-zbpx.json"
 
 
 def _get(url: str, timeout: int = 120) -> str:
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8-sig", errors="replace")
+    # Resumable read via the shared fetcher path (_common.fetch_text).
+    return fetch_text(url, headers=UA, timeout=timeout)
 
 
 def fetch_la_ramp() -> tuple[list[dict], str]:

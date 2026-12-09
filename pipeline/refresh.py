@@ -22,6 +22,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _common import fetch_text  # noqa: E402
 from bmmb import BMMB_LIST, parse_bmmb  # noqa: E402
 from build_list import build  # noqa: E402
 from canadabuys import CANADABUYS_CSV, parse_canadabuys_all  # noqa: E402
@@ -35,19 +36,13 @@ UA = {"User-Agent": "SlipCurve/1.0 (TENDERS1 local refresh)"}
 
 
 def _get(url: str, timeout: int = 180) -> str:
-    # One retry on transport-level failures: a truncated read
-    # (http.client.IncompleteRead from the BMMB host) crashed the
-    # 2026-12-06 refresh #7 run before any other source was fetched.
-    import http.client
-    last = None
-    for _attempt in range(2):
-        try:
-            req = urllib.request.Request(url, headers=UA)
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return resp.read().decode("utf-8-sig", errors="replace")
-        except (http.client.IncompleteRead, ConnectionError, TimeoutError) as e:
-            last = e
-    raise last
+    # Resumable read via the shared fetcher path (_common.fetch_text):
+    # a truncated read (http.client.IncompleteRead from the BMMB host)
+    # crashed the 2026-12-06 refresh #7 run before any other source
+    # was fetched, and plain read-all retries kept truncating at
+    # ~16–32 KB across #30–#32. The shared path resumes a cut body
+    # with a Range request and returns only a whole body.
+    return fetch_text(url, headers=UA, timeout=timeout)
 
 
 def main() -> int:

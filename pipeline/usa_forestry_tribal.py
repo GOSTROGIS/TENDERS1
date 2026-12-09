@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import urllib.request
 
+from _common import fetch_text
 from cherokee import LIST_URL as CHEROKEE_LIST, parse_cherokee
 from mn_dnr import LIST_URL as MN_LIST, parse_mn_dnr
 from navajo import LIST_URL as NAVAJO_LIST, parse_navajo
@@ -40,9 +41,8 @@ UA = {"User-Agent": "SlipCurve/1.0 (TENDERS1 local refresh)"}
 
 
 def _get(url: str, timeout: int = 120) -> str:
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8-sig", errors="replace")
+    # Resumable read via the shared fetcher path (_common.fetch_text).
+    return fetch_text(url, headers=UA, timeout=timeout)
 
 
 def fetch_cherokee(max_pages: int = 60) -> tuple[list[dict], str]:

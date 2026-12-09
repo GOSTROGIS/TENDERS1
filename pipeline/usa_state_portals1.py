@@ -43,6 +43,7 @@ import json
 import urllib.parse
 import urllib.request
 
+from _common import fetch_bytes, fetch_text
 from ga_gpr import GPR_BASE, GPR_SEARCH, parse_gpr
 from va_eva import EVA_SOLR, parse_eva
 
@@ -56,9 +57,10 @@ GPR_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
 
 
 def _get(url: str, timeout: int = 120) -> str:
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8-sig", errors="replace")
+    # Resumable read via the shared fetcher path (_common.fetch_text):
+    # GA GPR failed three consecutive refreshes (#30–#32) on plain
+    # read-all transport truncations.
+    return fetch_text(url, headers=UA, timeout=timeout)
 
 
 def fetch_va_eva() -> tuple[list[dict], str]:
@@ -78,9 +80,7 @@ def fetch_va_eva() -> tuple[list[dict], str]:
     last = None
     for _attempt in range(2):
         try:
-            req = urllib.request.Request(url, headers=GPR_UA)
-            with urllib.request.urlopen(req, timeout=120) as resp:
-                text = resp.read().decode("utf-8-sig", errors="replace")
+            text = fetch_text(url, headers=GPR_UA, timeout=120)
             total = int(json.loads(text)["response"]["numFound"])
             rows = parse_eva(text)
             if len(rows) != total:
@@ -118,16 +118,17 @@ def fetch_ga_gpr(page_size: int = 100) -> tuple[list[dict], str]:
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
 
     def _post(params: dict) -> str:
+        # Resumable read via the shared fetcher path (a truncated POST
+        # response restarts the whole request — search POSTs are
+        # idempotent; no Range is sent for a POST).
         body = urllib.parse.urlencode(params).encode()
-        req = urllib.request.Request(GPR_SEARCH, data=body, headers={
+        return fetch_text(GPR_SEARCH, data=body, headers={
             **GPR_UA, "Referer": GPR_BASE + "/",
             "Content-Type": "application/x-www-form-urlencoded",
-            "X-Requested-With": "XMLHttpRequest"})
-        with opener.open(req, timeout=180) as resp:
-            return resp.read().decode("utf-8-sig", errors="replace")
+            "X-Requested-With": "XMLHttpRequest"}, timeout=180, opener=opener)
 
-    with opener.open(urllib.request.Request(GPR_BASE + "/", headers=GPR_UA), timeout=120) as resp:
-        resp.read()  # the search page sets the session the POST rides on
+    # The search page sets the session the POST rides on (body unused).
+    fetch_bytes(GPR_BASE + "/", headers=GPR_UA, timeout=120, opener=opener)
     rows, start, total = [], 0, None
     draw = 1
     while total is None or len(rows) < total:

@@ -32,6 +32,7 @@ import time
 import urllib.parse
 import urllib.request
 
+from _common import fetch_text
 from ctsource import parse_ctsource, ctsource_reported_total
 from dcocp import parse_dcocp_search
 from scbo import SCBO_INDEX, parse_scbo_category, parse_scbo_index, scbo_ad_count
@@ -43,9 +44,10 @@ DC_SEARCH = "https://contracts.ocp.dc.gov/api/solicitations/search"
 
 
 def _get(url: str, timeout: int = 120) -> str:
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8-sig", errors="replace")
+    # Resumable read via the shared fetcher path (_common.fetch_text):
+    # SCBO failed three consecutive refreshes (#30–#32) on plain
+    # read-all transport truncations.
+    return fetch_text(url, headers=UA, timeout=timeout)
 
 
 def fetch_scbo(crawl_delay: int = 10) -> tuple[list[dict], str]:
@@ -90,10 +92,9 @@ def fetch_ctsource() -> tuple[list[dict], str]:
 def fetch_dcocp() -> tuple[list[dict], str]:
     body = json.dumps({"FilterBy": [{"id": 0, "name": "Status", "value": "Open"}],
                        "OrderBy": []}).encode()
-    req = urllib.request.Request(DC_SEARCH, data=body, headers={
-        **UA, "Content-Type": "application/json", "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        text = resp.read().decode("utf-8-sig", errors="replace")
+    text = fetch_text(DC_SEARCH, data=body, headers={
+        **UA, "Content-Type": "application/json", "Accept": "application/json"},
+        timeout=120)
     rows = parse_dcocp_search(text)
     return rows, f"{len(rows)} results in the single Open search response (API publishes no total)"
 
