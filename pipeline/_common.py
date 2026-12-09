@@ -190,6 +190,8 @@ ZONE_LABEL_TO_IANA = {
     "Central": "America/Chicago",
     "EST": "America/New_York", "EDT": "America/New_York",
     "Eastern": "America/New_York",
+    "AST": "America/Halifax", "ADT": "America/Halifax",
+    "Atlantic": "America/Halifax",
 }
 
 

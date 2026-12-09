@@ -10,10 +10,15 @@ eContract Philly; data_source says which. Rows carry NIGP codes.
 The hub client date-filters in the browser; the table itself can hold
 rows whose bid_due_date has passed — the reader emits all rows and the
 caller date-cuts (counts in EVIDENCE.md). Timestamps are UTC (Z) as
-stored; converted to -05:00 Philadelphia local in `closes` is NOT done —
-kept verbatim ISO with Z replaced by +00:00 semantics: the raw value is
-preserved in description and closes keeps the date/time as printed by
-the API (UTC). Do not relabel as local time.
+stored — verified against the live API 2026-12-09: every bid_due_date
+ends in "Z" and the wall times are Philadelphia deadlines expressed in
+UTC (05:00Z = midnight EST, 04:00Z = midnight EDT, 22:00Z = 5 PM EST).
+Do NOT relabel them as Philadelphia local time. Until 2026-12-09 the
+parser truncated the value to [:19], silently dropping the Z; the
+still-open rule happened to read the naive string as UTC, so the shed
+instant was right by accident. Since #45 (2026-12-09) closes keeps the
+offset explicitly (+00:00) — the same instant, stated honestly. The raw
+value is also preserved in description.
 """
 from __future__ import annotations
 import json
@@ -21,6 +26,14 @@ from _common import row_base
 
 FEED_URL = "https://phl.carto.com/api/v2/sql?q=select%20*%20from%20contract_opportunities"
 HUB_URL = "https://contracts.phila.gov/"
+
+
+def _utc_iso(value: str) -> str:
+    """The API's UTC timestamp with its offset made explicit:
+    '2027-07-13T04:00:00Z' -> '2027-07-13T04:00:00+00:00'. A value with
+    no Z (none seen in the feed) passes through truncated as before."""
+    v = (value or "").strip()
+    return v[:19] + "+00:00" if v.endswith("Z") else v[:19]
 
 def parse_phl_hub(json_text: str) -> list[dict]:
     data = json.loads(json_text or "{}")
@@ -52,7 +65,7 @@ def parse_phl_hub(json_text: str) -> list[dict]:
             opportunityRegions=["Pennsylvania"],
             commodities=[f"NIGP {c}" for c in nigp],
             published=(r.get("bid_post_date") or "")[:19],
-            closes=(r.get("bid_due_date") or "")[:19],
+            closes=_utc_iso(r.get("bid_due_date") or ""),
             estimatedValue=("USD " + str(amount)) if amount not in (None, "", 0, "0") else "n/a",
             contact={"name": r["contact_information"]} if r.get("contact_information") else {},
             url=HUB_URL,

@@ -12,11 +12,14 @@ page). Each solicitation is a <div class="well parent"> block:
 Anchor text = solicitation type + department code + solicitation number.
 Due time prints as e.g. "2PM" (Central, unstated) -> date + time text kept
 in description; closes is date-only plus hour when unambiguous (2PM ->
-14:00, no offset guessed).
+14:00). Since 2026-12-09 (#45) a timed closes carries the Austin
+(America/Chicago) UTC offset via _common.zoned_iso — the AFO page is the
+City of Austin's own list and its due times are Austin local; a date-only
+closes (no time printed) stays date-only.
 """
 from __future__ import annotations
 import re
-from _common import row_base, text
+from _common import row_base, text, zoned_iso
 
 LIST_URL = "https://financeonline.austintexas.gov/afo/account_services/solicitation/solicitations.cfm"
 DETAIL = "https://financeonline.austintexas.gov/afo/account_services/solicitation/solicitation_details.cfm?sid="
@@ -50,6 +53,9 @@ def parse_austin(html_text: str) -> list[dict]:
         title_m = re.search(r"<strong>([^<]+)</strong>", rest)
         title = text(title_m.group(1)) if title_m else ""
         desc = text(rest[title_m.end():]) if title_m else text(rest)
+        closes = _closes(text(due.group(1))) if due else ""
+        if "T" in closes:  # a timed close is Austin local; a date-only one stays date-only
+            closes = zoned_iso(closes, "America/Chicago")
         tenders.append(row_base(
             id="austin-afo:" + number, source="austin-afo",
             title=title, reference=number, solicitation=number,
@@ -58,7 +64,7 @@ def parse_austin(html_text: str) -> list[dict]:
             noticeType=stype, method=stype,
             opportunityRegions=["Texas"],
             published="",
-            closes=_closes(text(due.group(1))) if due else "",
+            closes=closes,
             url=DETAIL + sid,
             description=(desc[:600] + (f" Due: {text(due.group(1))}." if due else ""))))
     return tenders

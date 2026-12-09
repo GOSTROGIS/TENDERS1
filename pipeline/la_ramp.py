@@ -13,11 +13,15 @@ Feed URL (page with $limit/$offset; dataset is small, ~215 rows):
   https://data.lacity.org/resource/hf3r-utnq.json?$limit=500
 Dataset holds stagename Open (177) + Amended (38) at probe time — both are
 live opportunities; the caller keeps both (UNFILTERED). Dates in the
-dataset are floating local timestamps (no offset printed) -> kept as-is.
+dataset are floating local timestamps (no offset printed): Los Angeles
+local time (verified against the live feed 2026-12-09 — values carry no
+offset). Since 2026-12-09 (#45) closes carries the America/Los_Angeles
+UTC offset via _common.zoned_iso, so build_list's still-open rule sheds
+at the true instant instead of reading the wall time as UTC.
 """
 from __future__ import annotations
 import json
-from _common import row_base
+from _common import row_base, zoned_iso
 
 FEED_URL = "https://data.lacity.org/resource/hf3r-utnq.json?$limit=500"
 DATASET_URL = "https://data.lacity.org/resource/hf3r-utnq.json"
@@ -42,7 +46,8 @@ def parse_la_ramp(json_text: str) -> list[dict]:
             opportunityRegions=["California"],
             commodities=[(r.get("category") or "").strip()] if r.get("category") else [],
             published=(r.get("bidpost") or "")[:19],
-            closes=(r.get("closedate") or "")[:19],
+            closes=(zoned_iso((r.get("closedate") or "")[:19], "America/Los_Angeles")
+                    if "T" in (r.get("closedate") or "") else (r.get("closedate") or "")[:19]),
             url=url or DATASET_URL,
             description=f"RAMP status: {r.get('stagename','')}; department: {dept}; category: {r.get('category','')}."))
     return tenders

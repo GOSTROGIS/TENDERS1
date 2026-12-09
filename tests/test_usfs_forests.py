@@ -13,7 +13,9 @@ FIX = ROOT / "tests" / "fixtures"
 
 from usfs_forests import is_empty_view, load_config, open_rows, parse_usfs_forest  # noqa: E402
 
-NOW = "2026-12-06T22:16:00"  # probe time; closes are forest-local naive
+NOW = "2026-12-06T22:16:00-07:00"  # the probe instant (forests.json probedAt);
+# since #45 closes carry each forest's zone offset and open_rows compares
+# true instants, so NOW is stated with its own offset too
 CONFIG = {f["slug"]: f for f in load_config(str(ROOT / "pipeline" / "forests.json"))}
 
 CASES = [  # (sample file, config slug, total dated rows, still-open rows)

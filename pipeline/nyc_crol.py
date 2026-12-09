@@ -13,12 +13,16 @@ there) and are the row URL: /RequestDetail/<request_id>.
 UNFILTERED within the Solicitation notice type: award/meeting/hearing
 notices in the same dataset are NOT solicitations and are out of this
 reader's query by design (they are not open tenders).
-DueDate/start_date are floating local timestamps -> kept as-is, no offset
-guessed. contract_amount is in USD when present.
+DueDate/start_date are floating local timestamps (New York local time;
+verified against the live feed 2026-12-09 — values carry no offset).
+Since 2026-12-09 (#45) closes carries the America/New_York UTC offset
+via _common.zoned_iso, so build_list's still-open rule sheds at the
+true instant instead of reading the wall time as UTC.
+contract_amount is in USD when present.
 """
 from __future__ import annotations
 import json
-from _common import row_base
+from _common import row_base, zoned_iso
 
 DETAIL_BASE = "https://a856-cityrecord.nyc.gov/RequestDetail/"
 
@@ -50,7 +54,8 @@ def parse_nyc_crol(json_text: str) -> list[dict]:
             opportunityRegions=["New York"],
             commodities=[(r.get("category_description") or "").strip()] if r.get("category_description") else [],
             published=(r.get("start_date") or "")[:19],
-            closes=(r.get("due_date") or "")[:19],
+            closes=(zoned_iso((r.get("due_date") or "")[:19], "America/New_York")
+                    if "T" in (r.get("due_date") or "") else (r.get("due_date") or "")[:19]),
             estimatedValue=("USD " + str(amount)) if amount not in (None, "", 0, "0") else "n/a",
             contact=contact,
             url=DETAIL_BASE + req,

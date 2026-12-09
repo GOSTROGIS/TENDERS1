@@ -8,7 +8,16 @@ as closing 2:00 PM Pacific shed at 14:00Z instead of 22:00Z, up to
 8 hours early (republication #42: Carlsbad 27970-147973, displayed
 11:00 AM PST = 19:00Z, shed at the 11:21:49Z build). The converters
 now store closes with the UTC offset of the displayed zone via
-pipeline/_common.zoned_iso; these tests pin that behaviour:
+pipeline/_common.zoned_iso; these tests pin that behaviour.
+
+Republication #45 (2026-12-09) completed the migration for the
+remaining naive-close sources found by the #43 survey — the USA city
+fetchers (Austin, LA RAMP, NYC), the Philadelphia hub (whose CARTO
+timestamps are UTC as stored and now carry +00:00 explicitly), USFS
+(per-forest zones from the forests.json state evidence), and the other
+browser-lane stores (COMMBUYS, NC eVP, OregonBuys, SF City Partner,
+PEI, Houston, Miami-Dade timed rows). StillOpenMigratedSources pins
+one true-instant case per migrated source family.
 
     python3 -m unittest tests.test_still_open_zones -v
 """
@@ -95,6 +104,118 @@ class StillOpenZones(unittest.TestCase):
         row = {"closes": "2026-12-09T11:00:00"}
         self.assertFalse(still_open(row, at("2026-12-09T11:21:49Z")))
         self.assertTrue(still_open(row, at("2026-12-09T10:00:00Z")))
+
+
+class StillOpenMigratedSources(unittest.TestCase):
+    """#45: one true-instant case per source family migrated after the
+    #43 survey. Each uses the zone its producer now applies."""
+
+    def test_austin_afo_central(self):
+        # Austin AFO due 5:00 PM Central = 23:00Z.
+        row = {"closes": zoned_iso("2026-12-09T17:00:00", "America/Chicago")}
+        self.assertTrue(still_open(row, at("2026-12-09T22:00:00Z")))
+        self.assertFalse(still_open(row, at("2026-12-09T23:30:00Z")))
+
+    def test_la_ramp_is_los_angeles_pacific(self):
+        # LA RAMP is the City of Los Angeles (data.lacity.org): its
+        # floating closedate is Pacific. 10:00 PM Pacific = 06:00Z next day.
+        row = {"closes": zoned_iso("2026-12-22T22:00:00", "America/Los_Angeles")}
+        self.assertEqual(row["closes"], "2026-12-22T22:00:00-08:00")
+        self.assertTrue(still_open(row, at("2026-12-23T05:00:00Z")))
+        self.assertFalse(still_open(row, at("2026-12-23T07:00:00Z")))
+
+    def test_nyc_crol_eastern(self):
+        # NYC City Record due 4:00 PM Eastern = 21:00Z.
+        row = {"closes": zoned_iso("2026-12-09T16:00:00", "America/New_York")}
+        self.assertTrue(still_open(row, at("2026-12-09T20:00:00Z")))
+        self.assertFalse(still_open(row, at("2026-12-09T22:00:00Z")))
+
+    def test_phl_hub_utc_made_explicit(self):
+        # PHL CARTO stores UTC (Z): 05:00Z is midnight EST expressed in
+        # UTC. The migrated closes keeps that instant with +00:00 — it
+        # must NOT be relabelled America/New_York.
+        row = {"closes": "2026-12-21T05:00:00+00:00"}
+        self.assertTrue(still_open(row, at("2026-12-21T04:00:00Z")))
+        self.assertFalse(still_open(row, at("2026-12-21T06:00:00Z")))
+
+    def test_commbuys_massachusetts_eastern(self):
+        # COMMBUYS bid opening 11:00 AM Eastern = 16:00Z.
+        row = {"closes": zoned_iso("2026-12-21T11:00:00", "America/New_York")}
+        self.assertTrue(still_open(row, at("2026-12-21T15:00:00Z")))
+        self.assertFalse(still_open(row, at("2026-12-21T17:00:00Z")))
+
+    def test_nc_evp_north_carolina_eastern(self):
+        # NC eVP opening 2:00 PM Eastern = 19:00Z.
+        row = {"closes": zoned_iso("2027-01-06T14:00:00", "America/New_York")}
+        self.assertTrue(still_open(row, at("2027-01-06T18:00:00Z")))
+        self.assertFalse(still_open(row, at("2027-01-06T20:00:00Z")))
+
+    def test_oregonbuys_pacific(self):
+        # OregonBuys bid opening 2:00 PM Pacific = 22:00Z.
+        row = {"closes": zoned_iso("2026-12-18T14:00:00", "America/Los_Angeles")}
+        self.assertTrue(still_open(row, at("2026-12-18T21:00:00Z")))
+        self.assertFalse(still_open(row, at("2026-12-18T23:00:00Z")))
+
+    def test_sf_citypartner_own_pdt_label(self):
+        # SF City Partner rows carry their own label: a May PDT close
+        # resolves to the daylight offset. 2:00 PM PDT = 21:00Z.
+        row = {"closes": zoned_iso("2027-05-31T14:00:00", "PDT")}
+        self.assertEqual(row["closes"], "2027-05-31T14:00:00-07:00")
+        self.assertTrue(still_open(row, at("2027-05-31T20:00:00Z")))
+        self.assertFalse(still_open(row, at("2027-05-31T22:00:00Z")))
+
+    def test_pei_atlantic(self):
+        # PEI listing close 12:00 PM Atlantic (AST, -04:00) = 16:00Z.
+        row = {"closes": zoned_iso("2026-12-17T12:00:00", "America/Halifax")}
+        self.assertEqual(row["closes"], "2026-12-17T12:00:00-04:00")
+        self.assertTrue(still_open(row, at("2026-12-17T15:00:00Z")))
+        self.assertFalse(still_open(row, at("2026-12-17T17:00:00Z")))
+
+    def test_houston_own_cst_label(self):
+        # Houston rows are labelled CST by the portal itself.
+        row = {"closes": zoned_iso("2026-12-07T11:30:00", "CST")}
+        self.assertEqual(row["closes"], "2026-12-07T11:30:00-06:00")
+        self.assertTrue(still_open(row, at("2026-12-07T17:00:00Z")))
+        self.assertFalse(still_open(row, at("2026-12-07T18:00:00Z")))
+
+    def test_miamidade_timed_row_eastern(self):
+        # Only Miami-Dade's 4 detail-verified timed rows migrated;
+        # 2:00 PM Eastern = 19:00Z. The 21 date-only rows are untouched.
+        row = {"closes": zoned_iso("2026-12-16T14:00:00", "America/New_York")}
+        self.assertTrue(still_open(row, at("2026-12-16T18:00:00Z")))
+        self.assertFalse(still_open(row, at("2026-12-16T20:00:00Z")))
+        # The date-only rows are untouched by the migration and keep
+        # the standing date-only reading (the date's 00:00Z).
+        self.assertTrue(still_open({"closes": "2026-12-09"}, at("2026-12-08T12:00:00Z")))
+        self.assertFalse(still_open({"closes": "2026-12-09"}, at("2026-12-09T12:00:00Z")))
+
+    def test_usfs_per_forest_zones(self):
+        import usfs_forests
+        cfg = {f["slug"]: f for f in usfs_forests.load_config()}
+        # Idaho splits at the Salmon River: Boise NF is Mountain,
+        # Idaho Panhandle NF is Pacific.
+        self.assertEqual(usfs_forests.forest_zone(cfg["boise"]), "America/Boise")
+        self.assertEqual(usfs_forests.forest_zone(cfg["idahopanhandle"]),
+                         "America/Los_Angeles")
+        # A Boise sale at 10:00 AM Mountain (Dec) = 17:00Z.
+        row = {"closes": usfs_forests._zoned(
+            "2026-12-16T10:00:00", usfs_forests.forest_zone(cfg["boise"]))}
+        self.assertEqual(row["closes"], "2026-12-16T10:00:00-07:00")
+        self.assertTrue(still_open(row, at("2026-12-16T16:00:00Z")))
+        self.assertFalse(still_open(row, at("2026-12-16T18:00:00Z")))
+        # Arizona never observes DST: a July close is still -07:00.
+        row = {"closes": usfs_forests._zoned(
+            "2027-07-01T10:00:00", usfs_forests.forest_zone(cfg["apache-sitgreaves"]))}
+        self.assertEqual(row["closes"], "2027-07-01T10:00:00-07:00")
+
+    def test_usfs_boundary_forests_stay_naive(self):
+        import usfs_forests
+        cfg = {f["slug"]: f for f in usfs_forests.load_config()}
+        for slug in ("ottawa", "dpg", "nebraska"):
+            self.assertIsNone(usfs_forests.forest_zone(cfg[slug]), slug)
+            naive = "2026-12-29T14:00:00"
+            self.assertEqual(
+                usfs_forests._zoned(naive, usfs_forests.forest_zone(cfg[slug])), naive)
 
 
 if __name__ == "__main__":
