@@ -39,6 +39,10 @@ def still_open(row: dict, now: dt.datetime) -> bool:
     except ValueError:
         return True
     if moment.tzinfo is None:
+        # Standing treatment for a closes with no offset: read as
+        # UTC. An offset-aware closes (the browser-lane stores carry
+        # one since the 2026-12-09 fix — _common.zoned_iso) compares
+        # at its true instant instead of shedding hours early.
         moment = moment.replace(tzinfo=dt.timezone.utc)
     return moment >= now
 

@@ -174,6 +174,57 @@ def fetch_text(url: str, headers: dict | None = None, timeout: int = 180,
                        opener=opener, data=data).decode(
                            "utf-8-sig", errors="replace")
 
+
+#: Displayed zone labels (the abbreviations the portals print and the
+#: full names the DemandStar records state) -> the IANA zone whose
+#: offset the wall time carries. The label only selects the zone
+#: family; zoneinfo resolves the actual offset for the date, so a
+#: "PST" label on a July date yields the -07:00 daylight offset the
+#: portal means by Pacific time.
+ZONE_LABEL_TO_IANA = {
+    "PST": "America/Los_Angeles", "PDT": "America/Los_Angeles",
+    "Pacific": "America/Los_Angeles",
+    "MST": "America/Denver", "MDT": "America/Denver",
+    "Mountain": "America/Denver",
+    "CST": "America/Chicago", "CDT": "America/Chicago",
+    "Central": "America/Chicago",
+    "EST": "America/New_York", "EDT": "America/New_York",
+    "Eastern": "America/New_York",
+}
+
+
+def zoned_iso(naive_iso: str, zone: str | None) -> str:
+    """A naive local ISO datetime + its evidenced displayed zone ->
+    the same wall time carrying that zone's UTC offset, e.g.
+    zoned_iso("2026-12-09T11:00:00", "PST") ->
+    "2026-12-09T11:00:00-08:00".
+
+    The browser-lane stores carried closes as naive local time
+    exactly as displayed, and build_list.still_open read a naive
+    value as UTC — shedding rows up to 8 hours ahead of their true
+    labelled-zone close (republication #42: Carlsbad 27970-147973,
+    displayed 11:00 AM PST = 19:00Z, shed at the 11:21Z build).
+    Storing the offset makes still_open compare the true instant
+    while the wall time stays exactly as displayed.
+
+    Anything unresolvable — no zone, an unknown label, an
+    unparseable or already-aware value — is returned unchanged:
+    the caller never guesses a zone the record does not evidence."""
+    import datetime as _dt
+    from zoneinfo import ZoneInfo
+    if not naive_iso or not zone:
+        return naive_iso
+    iana = ZONE_LABEL_TO_IANA.get(zone) or (zone if "/" in zone else None)
+    if iana is None:
+        return naive_iso
+    try:
+        wall = _dt.datetime.fromisoformat(str(naive_iso))
+    except ValueError:
+        return naive_iso
+    if wall.tzinfo is not None:
+        return naive_iso
+    return wall.replace(tzinfo=ZoneInfo(iana)).isoformat(timespec="seconds")
+
 def text(fragment: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment or ""))).strip()
 
