@@ -1,22 +1,22 @@
 {
- "generated": "2026-12-09T02:51:26+00:00",
- "total": 6595,
+ "generated": "2026-12-09T04:27:18+00:00",
+ "total": 6584,
  "sources": [
   {
    "id": "austin-afo",
-   "fetchedAt": "2026-12-09T02:42:31+00:00",
+   "fetchedAt": "2026-12-09T04:17:47+00:00",
    "count": 23,
    "carried": false
   },
   {
    "id": "bmmb",
-   "fetchedAt": "2026-12-09T02:42:31+00:00",
+   "fetchedAt": "2026-12-09T04:17:47+00:00",
    "count": 10,
    "carried": false
   },
   {
    "id": "canadabuys",
-   "fetchedAt": "2026-12-09T02:42:31+00:00",
+   "fetchedAt": "2026-12-09T04:17:47+00:00",
    "count": 872,
    "carried": false
   },
@@ -88,13 +88,13 @@
   },
   {
    "id": "cherokee",
-   "fetchedAt": "2026-12-09T02:42:31+00:00",
+   "fetchedAt": "2026-12-09T04:17:47+00:00",
    "count": 31,
    "carried": false
   },
   {
    "id": "chicago",
-   "fetchedAt": "2026-12-09T02:42:31+00:00",
+   "fetchedAt": "2026-12-09T04:17:47+00:00",
    "count": 45,
    "carried": false
   },
@@ -106,13 +106,13 @@
   },
   {
    "id": "ctsource",
-   "fetchedAt": "2026-12-09T02:42:31+00:00",
-   "count": 171,
+   "fetchedAt": "2026-12-09T04:17:47+00:00",
+   "count": 160,
    "carried": false
   },
   {
    "id": "dcocp",
-   "fetchedAt": "2026-12-09T02:42:31+00:00",
+   "fetchedAt": "2026-12-09T04:17:47+00:00",
    "count": 23,
    "carried": false
   },
@@ -136,7 +136,7 @@
   },
   {
    "id": "la-ramp",
-   "fetchedAt": "2026-12-09T02:42:31+00:00",
+   "fetchedAt": "2026-12-09T04:17:47+00:00",
    "count": 198,
    "carried": false
   },
@@ -148,19 +148,19 @@
   },
   {
    "id": "mn-dnr",
-   "fetchedAt": "2026-12-09T02:42:31+00:00",
+   "fetchedAt": "2026-12-09T04:17:47+00:00",
    "count": 59,
    "carried": false
   },
   {
    "id": "navajo",
-   "fetchedAt": "2026-12-09T02:42:31+00:00",
+   "fetchedAt": "2026-12-09T04:17:47+00:00",
    "count": 27,
    "carried": false
   },
   {
    "id": "nbon",
-   "fetchedAt": "2026-12-09T02:42:31+00:00",
+   "fetchedAt": "2026-12-09T04:17:47+00:00",
    "count": 94,
    "carried": false
   },
@@ -178,13 +178,13 @@
   },
   {
    "id": "nyc-crol",
-   "fetchedAt": "2026-12-09T02:42:31+00:00",
+   "fetchedAt": "2026-12-09T04:17:47+00:00",
    "count": 143,
    "carried": false
   },
   {
    "id": "odf",
-   "fetchedAt": "2026-12-09T02:42:31+00:00",
+   "fetchedAt": "2026-12-09T04:17:47+00:00",
    "count": 0,
    "carried": false
   },
@@ -202,7 +202,7 @@
   },
   {
    "id": "phl-hub",
-   "fetchedAt": "2026-12-09T02:42:31+00:00",
+   "fetchedAt": "2026-12-09T04:17:47+00:00",
    "count": 90,
    "carried": false
   },
@@ -226,40 +226,40 @@
   },
   {
    "id": "txdot-facilities",
-   "fetchedAt": "2026-12-09T02:42:31+00:00",
+   "fetchedAt": "2026-12-09T04:17:47+00:00",
    "count": 0,
    "carried": false
   },
   {
    "id": "usfs",
-   "fetchedAt": "2026-12-09T02:42:31+00:00",
+   "fetchedAt": "2026-12-09T04:17:47+00:00",
    "count": 64,
    "carried": false
   },
   {
    "id": "va-eva",
-   "fetchedAt": "2026-12-09T02:42:31+00:00",
+   "fetchedAt": "2026-12-09T04:17:47+00:00",
    "count": 517,
    "carried": false
   },
   {
    "id": "wa-dnr",
-   "fetchedAt": "2026-12-09T02:42:31+00:00",
+   "fetchedAt": "2026-12-09T04:17:47+00:00",
    "count": 23,
    "carried": false
   }
  ],
  "jobTypeCounts": {
-  "other": 4001,
-  "construction": 1422,
-  "consulting": 510,
-  "subcontractor-trades": 442,
-  "gis-data": 408,
+  "other": 3999,
+  "construction": 1418,
+  "consulting": 509,
+  "subcontractor-trades": 440,
+  "gis-data": 405,
   "business-management": 247,
-  "web-development": 200,
+  "web-development": 198,
   "forestry": 192,
   "construction-management": 152,
-  "marketing": 86
+  "marketing": 87
  },
  "parts": [
   {
@@ -270,15 +270,15 @@
   },
   {
    "path": "parts/part-002.json",
-   "bytes": 3329758,
-   "sha256": "c3267cff98348ee72b8fb7a6a500bc1675a1b2046f8438747497b526604123a0",
-   "count": 3267
+   "bytes": 3330281,
+   "sha256": "5b89d6bc30513bd5fb246299cc45119e592c6c4fa5ff7d4733db547b5cd99daf",
+   "count": 3266
   },
   {
    "path": "parts/part-003.json",
-   "bytes": 1673788,
-   "sha256": "f477ba731aec3fcf91e99c4e3be30c5aa7482347329b31e077f34ad01fa005b3",
-   "count": 1629
+   "bytes": 1658986,
+   "sha256": "794e6e483330ab0e4e956e94eff1097bff67176da1829561014dba76d45793b2",
+   "count": 1619
   }
  ]
 }
