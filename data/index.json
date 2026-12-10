@@ -1,22 +1,22 @@
 {
- "generated": "2026-12-10T21:23:05+00:00",
- "total": 6457,
+ "generated": "2026-12-10T23:39:56+00:00",
+ "total": 6443,
  "sources": [
   {
    "id": "austin-afo",
-   "fetchedAt": "2026-12-10T21:06:56+00:00",
-   "count": 19,
+   "fetchedAt": "2026-12-10T23:27:22+00:00",
+   "count": 18,
    "carried": false
   },
   {
    "id": "bmmb",
-   "fetchedAt": "2026-12-10T21:06:56+00:00",
+   "fetchedAt": "2026-12-10T23:27:22+00:00",
    "count": 10,
    "carried": false
   },
   {
    "id": "canadabuys",
-   "fetchedAt": "2026-12-10T21:06:56+00:00",
+   "fetchedAt": "2026-12-10T23:27:22+00:00",
    "count": 888,
    "carried": false
   },
@@ -29,7 +29,7 @@
   {
    "id": "bcbid",
    "fetchedAt": "2026-12-04T18:18:49+00:00",
-   "count": 104,
+   "count": 94,
    "carried": true
   },
   {
@@ -53,7 +53,7 @@
   {
    "id": "opengov",
    "fetchedAt": "2026-12-04T18:18:49+00:00",
-   "count": 304,
+   "count": 297,
    "carried": true
   },
   {
@@ -88,13 +88,13 @@
   },
   {
    "id": "cherokee",
-   "fetchedAt": "2026-12-10T21:06:56+00:00",
+   "fetchedAt": "2026-12-10T23:27:22+00:00",
    "count": 30,
    "carried": false
   },
   {
    "id": "chicago",
-   "fetchedAt": "2026-12-10T21:06:56+00:00",
+   "fetchedAt": "2026-12-10T23:27:22+00:00",
    "count": 46,
    "carried": false
   },
@@ -106,38 +106,38 @@
   },
   {
    "id": "ctsource",
-   "fetchedAt": "2026-12-10T21:06:56+00:00",
-   "count": 162,
+   "fetchedAt": "2026-12-10T23:27:22+00:00",
+   "count": 172,
    "carried": false
   },
   {
    "id": "dcocp",
-   "fetchedAt": "2026-12-10T21:06:56+00:00",
+   "fetchedAt": "2026-12-10T23:27:22+00:00",
    "count": 24,
    "carried": false
   },
   {
    "id": "demandstar",
-   "fetchedAt": "2026-12-10T12:35:15Z",
-   "count": 121,
+   "fetchedAt": "2026-12-10T23:26:37Z",
+   "count": 122,
    "carried": false
   },
   {
    "id": "ga-gpr",
-   "fetchedAt": "2026-12-10T21:06:56+00:00",
-   "count": 460,
+   "fetchedAt": "2026-12-10T23:27:22+00:00",
+   "count": 466,
    "carried": false
   },
   {
    "id": "houston-beaconbid",
    "fetchedAt": "2026-12-07T09:40:00Z",
-   "count": 17,
+   "count": 15,
    "carried": false
   },
   {
    "id": "la-ramp",
-   "fetchedAt": "2026-12-10T21:06:56+00:00",
-   "count": 192,
+   "fetchedAt": "2026-12-10T23:27:22+00:00",
+   "count": 191,
    "carried": false
   },
   {
@@ -148,13 +148,13 @@
   },
   {
    "id": "mn-dnr",
-   "fetchedAt": "2026-12-10T21:06:56+00:00",
+   "fetchedAt": "2026-12-10T23:27:22+00:00",
    "count": 57,
    "carried": false
   },
   {
    "id": "navajo",
-   "fetchedAt": "2026-12-10T21:06:56+00:00",
+   "fetchedAt": "2026-12-10T23:27:22+00:00",
    "count": 27,
    "carried": false
   },
@@ -178,20 +178,20 @@
   },
   {
    "id": "nyc-crol",
-   "fetchedAt": "2026-12-10T21:06:56+00:00",
+   "fetchedAt": "2026-12-10T23:27:22+00:00",
    "count": 158,
    "carried": false
   },
   {
    "id": "odf",
-   "fetchedAt": "2026-12-10T21:06:56+00:00",
+   "fetchedAt": "2026-12-10T23:27:22+00:00",
    "count": 0,
    "carried": false
   },
   {
    "id": "or-oregonbuys",
    "fetchedAt": "2026-12-07T07:47:00Z",
-   "count": 135,
+   "count": 133,
    "carried": false
   },
   {
@@ -202,61 +202,61 @@
   },
   {
    "id": "phl-hub",
-   "fetchedAt": "2026-12-10T21:06:56+00:00",
-   "count": 54,
+   "fetchedAt": "2026-12-10T23:27:22+00:00",
+   "count": 53,
    "carried": false
   },
   {
    "id": "planetbids",
-   "fetchedAt": "2026-12-10T21:06:54Z",
-   "count": 262,
+   "fetchedAt": "2026-12-10T23:26:37Z",
+   "count": 256,
    "carried": false
   },
   {
    "id": "scbo",
-   "fetchedAt": "2026-12-10T21:06:56+00:00",
-   "count": 446,
+   "fetchedAt": "2026-12-10T23:27:22+00:00",
+   "count": 445,
    "carried": false
   },
   {
    "id": "sf-citypartner",
    "fetchedAt": "2026-12-07T10:03:00Z",
-   "count": 58,
+   "count": 56,
    "carried": false
   },
   {
    "id": "txdot-facilities",
-   "fetchedAt": "2026-12-10T21:06:56+00:00",
+   "fetchedAt": "2026-12-10T23:27:22+00:00",
    "count": 0,
    "carried": false
   },
   {
    "id": "usfs",
-   "fetchedAt": "2026-12-10T21:06:56+00:00",
-   "count": 61,
+   "fetchedAt": "2026-12-10T23:27:22+00:00",
+   "count": 62,
    "carried": false
   },
   {
    "id": "va-eva",
-   "fetchedAt": "2026-12-10T21:06:56+00:00",
-   "count": 585,
+   "fetchedAt": "2026-12-10T23:27:22+00:00",
+   "count": 586,
    "carried": false
   },
   {
    "id": "wa-dnr",
-   "fetchedAt": "2026-12-10T21:06:56+00:00",
+   "fetchedAt": "2026-12-10T23:27:22+00:00",
    "count": 23,
    "carried": false
   }
  ],
  "jobTypeCounts": {
-  "other": 3887,
-  "construction": 1310,
-  "gis-data": 523,
-  "consulting": 500,
-  "subcontractor-trades": 413,
-  "business-management": 243,
-  "web-development": 200,
+  "other": 3885,
+  "construction": 1301,
+  "gis-data": 517,
+  "consulting": 499,
+  "subcontractor-trades": 414,
+  "business-management": 242,
+  "web-development": 202,
   "forestry": 193,
   "construction-management": 143,
   "marketing": 85
@@ -264,21 +264,21 @@
  "parts": [
   {
    "path": "parts/part-001.json",
-   "bytes": 3400793,
-   "sha256": "29080edcd2a6fc42d145cf285e1269913bf5a3d130a772f1237dc82790cfc5c9",
-   "count": 1689
+   "bytes": 3400653,
+   "sha256": "67e0be82492993456c2d99883c903ca19e5eab4101a588ce06b5de491cb8ca67",
+   "count": 1680
   },
   {
    "path": "parts/part-002.json",
-   "bytes": 3332096,
-   "sha256": "2a1b983673cf8fecfec93c446f529dfc55a513682ae5109460eb76b172991663",
-   "count": 3219
+   "bytes": 3331239,
+   "sha256": "b1460646534e67c6f65f4df0257c6b01f7f77799c6afd4b6dfd5835bca39f550",
+   "count": 3226
   },
   {
    "path": "parts/part-003.json",
-   "bytes": 1584548,
-   "sha256": "4392108c760cd3a59f8970aa841afc61cac8682edf2e987c913950009e3ac20c",
-   "count": 1549
+   "bytes": 1569842,
+   "sha256": "dc06b9e5c2f50160176cc0adc5972c93c7c6c2208b53f1e4cd4fe0849529b04c",
+   "count": 1537
   }
  ]
 }
